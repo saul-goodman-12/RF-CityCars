@@ -68,7 +68,7 @@ def options():
     for name in a.weights:
         path = WEIGHTS / (name + ".pt")
         if not path.is_file():
-            p.error(f"缺少 {path}。请完整解压含模型的组内包。")
+            p.error(f"缺少 {path}。请按 04_模型实验/README.md 将 v4 主包内对应权重复制到 weights。")
         with path.open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != HASHES[name]:
                 p.error(f"{path.name} 与实验记录不符，请检查是否下载完整。")

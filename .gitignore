@@ -3,7 +3,8 @@
 **/my_runs/
 **/local_data/
 **/runs/
-**/weights/
+**/weights/*
+!**/weights/SHA256SUMS
 *.pt
 *.pth
 *.onnx
@@ -13,3 +14,11 @@
 .env
 Thumbs.db
 .DS_Store
+/03_工程源码/data/
+**/datasets/Cityscapes/
+**/leftImg8bit/
+**/gtFine/
+*.bin
+~$*
+.pytest_cache/
+*.egg-info/

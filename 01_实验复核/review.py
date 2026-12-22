@@ -143,7 +143,7 @@ def write_outputs(job):
 
 
 def run_main(args):
-    """甲：复核选轮、主结果、多种子及过滤共享序列后的结果。"""
+    """复核选轮、主结果、多种子及过滤共享序列后的结果。"""
     lock = read_json("lock.json")
     heads = read_json("heads.json")
     require(lock["primary"] == "RGB42-B" and lock["selected"] == "RGB", "主比较有变")
@@ -222,7 +222,7 @@ def run_main(args):
 
 
 def run_fresh(args):
-    """乙：仅复核新 240 图及其前 32 张图的轮换计时。"""
+    """复核新 240 图及其前 32 张图的轮换计时。"""
     cfg = read_json("training_notes.json")
     training = read_rows("training.csv")
     history = {}
@@ -482,8 +482,8 @@ def main():
     cli = argparse.ArgumentParser(description="RF-DETR 组内复核，仅读本地记录。默认校验，不触发模型。")
     cli.add_argument("job",nargs="?",choices=["check","a","b","c"],default="check",
                      help="check 完整性，a 主实验及消融，b 分辨率及计时，c 车对和像素")
-    cli.add_argument("--threshold",type=float,help="甲的固定分数门槛，默认 0.40，范围 0 到 1")
-    cli.add_argument("--frame",type=int,help="乙要抽查的图号，默认 9001，范围 9001 到 9032")
+    cli.add_argument("--threshold",type=float,help="主复核固定分数门槛，默认 0.40，范围 0 到 1")
+    cli.add_argument("--frame",type=int,help="计时抽查图号，默认 9001，范围 9001 到 9032")
     args=cli.parse_args()
     if args.threshold is not None and (args.job!="a" or not 0<=args.threshold<=1):
         cli.error("--threshold 仅用于 a，须在 0 到 1 之间")
