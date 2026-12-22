@@ -1,13 +1,25 @@
 # Cityscapes 整图推理与评分
 
-**按需使用。** 这里检查已发布权重的推理和评分流程。组内同机重复训练直接比较新旧训练记录和参数，无需执行本页命令。
+分工所需的统计、绘图和答辩材料都可离线使用，无需重新训练或推理。打包直接看[整理源码](#整理源码)。
+
+## 本机查看四个案例
+
+手头已有授权的 Cityscapes 原包时，可在本目录打开 PowerShell，用下面的命令只提取四张图。替换为自己的原包目录。仅使用 Python 标准库，不需要显卡或模型权重。
+
+~~~powershell
+py -3.13 -B prepare_data.py --source "D:\datasets\Cityscapes" --out .\local_data\cases --ids 1167 1084 1143 1116 --images-only
+~~~
+
+打开组内的 `02_报告与答辩/现场演示.html`，点“选择本机底图”，选择 `local_data/cases/main300/images` 中对应的 PNG。浏览器只在本机读取图片。没有底图也能比较预测。原图、标注和带照片的截图留在本机，参见 [Cityscapes 使用条款](https://www.cityscapes-dataset.com/license/)。
+
+## 按需复跑整图评分
 
 用已发布的 B42 和 RGB42 在同一批 300 张图上比较细化前后的分割效果。先试一张，确认环境能正常运行后再评整批。以下步骤只做推理和评分。
 
 ## 准备
 
 - 解压项目，保持 `03_工程源码` 和 `04_模型实验` 同级。在 **04_模型实验** 里打开 PowerShell。
-- 将 `B42.pt` 和 `RGB42.pt` 放入本目录的 `weights` 文件夹。组内从 [v4.0 主包](https://github.com/saul-goodman-12/RF-CityCars/releases/download/v4.0/RF-CityCars-team-v4.zip)的 `04_模型实验/weights` 提取这两个文件，下载需私有仓库权限。课程核验可向本组索取。程序会核对[权重摘要](weights/SHA256SUMS)。GitHub 源码 ZIP 不含权重。
+- 需要复跑时，组员可向组长索取 `B42.pt` 和 `RGB42.pt`，放入本目录的 `weights` 文件夹。课程核验时由本组提供权重。程序会核对[权重摘要](weights/SHA256SUMS)。GitHub 源码 ZIP 不含权重。
 - 已有原包时直接使用。需要自行下载时，在 [Cityscapes 官网](https://www.cityscapes-dataset.com/register/)注册账号，按[使用条款](https://www.cityscapes-dataset.com/license/)从[官方下载页](https://www.cityscapes-dataset.com/downloads/)取得 `leftImg8bit_trainvaltest.zip` 和 `gtFine_trainvaltest.zip`，放到同一目录。两份原包可直接读取，也支持解压后的 `leftImg8bit` 和 `gtFine` 目录。保留原始 PNG 和文件名。
 
 ## 1. 配置一次环境

@@ -87,7 +87,7 @@ pre{background:#f1f5f4;color:#173f48;padding:3mm 3.6mm;line-height:1.56;margin:2
 .page:nth-of-type(3) p{margin:1.45mm 0;line-height:1.55}
 .page:nth-of-type(3) h3{margin-top:3.3mm}
 #recheck{font-size:9.5pt;color:var(--ink);line-height:1.5}
-@media screen{#recheck{background:#eff8f6;min-height:1.5em}#recheck:empty:before{color:#546e6e;content:"同机复现完成后填入最佳轮次、局部 IoU 和差异。留空时不打印。"}}
+@media screen{#recheck{background:#eff8f6;min-height:1.5em}#recheck:empty:before{color:#546e6e;content:"核算后可在这里补充不同 IoU 门槛下的匹配变化。留空时不打印。"}}
 @media print{#recheck:empty{display:none}}
 </style></head><body><div id="tools"><span id="msg" aria-live="polite"></span><button id="edit" onclick="toggleEdit()">编辑正文</button><button id="save" onclick="saveFile()">保存可编辑副本</button><button id="print" onclick="printFile()">打印或另存 PDF</button></div><section class="page"><div class="head"><span>中国科学技术大学　·　计算机视觉课程设计</span><span>研究摘要　/　2026.12</span></div><article>
 <h1>基于 RF-DETR 的街景汽车<br>实例分割与边界细化</h1>
@@ -123,7 +123,6 @@ pre{background:#f1f5f4;color:#173f48;padding:3mm 3.6mm;line-height:1.56;margin:2
 <div class="legend"><span>开发区域平均 IoU</span><span style="color:#526d7e">Shape</span><b class="k">RGB</b><span class="orange">Rival（虚线）</span></div>
 <svg viewbox="0 0 675 193" class="chart" role="img" aria-label="三组模型在裁剪开发区域的逐轮平均 IoU，RGB 在第22轮达到81.09%"><line x1="50" y1="157.0" x2="641" y2="157.0" stroke="#dce2df"></line><text x="39" y="161.0" text-anchor="end">74%</text><line x1="50" y1="123.6" x2="641" y2="123.6" stroke="#dce2df"></line><text x="39" y="127.6" text-anchor="end">76%</text><line x1="50" y1="90.2" x2="641" y2="90.2" stroke="#dce2df"></line><text x="39" y="94.2" text-anchor="end">78%</text><line x1="50" y1="56.80000000000001" x2="641" y2="56.80000000000001" stroke="#dce2df"></line><text x="39" y="60.80000000000001" text-anchor="end">80%</text><line x1="50" y1="23.400000000000006" x2="641" y2="23.400000000000006" stroke="#dce2df"></line><text x="39" y="27.400000000000006" text-anchor="end">82%</text><text x="50.0" y="177" text-anchor="middle">1</text><text x="127.08695652173913" y="177" text-anchor="middle">4</text><text x="229.8695652173913" y="177" text-anchor="middle">8</text><text x="332.6521739130435" y="177" text-anchor="middle">12</text><text x="435.4347826086956" y="177" text-anchor="middle">16</text><text x="538.2173913043478" y="177" text-anchor="middle">20</text><text x="641.0" y="177" text-anchor="middle">24</text><text x="671" y="177" text-anchor="end">轮</text><polyline points="50.0,142.8 75.7,140.7 101.4,139.8 127.1,139.5 152.8,135.5 178.5,137.0 204.2,132.2 229.9,136.7 255.6,134.4 281.3,135.5 307.0,134.0 332.7,132.4 358.3,134.6 384.0,131.6 409.7,132.2 435.4,129.0 461.1,129.1 486.8,131.1 512.5,130.0 538.2,130.3 563.9,129.8 589.6,129.2 615.3,129.7 641.0,129.9" stroke="#526d7e" stroke-width="2.7" fill="none" stroke-dasharray="none"></polyline><polyline points="50.0,127.7 75.7,119.2 101.4,110.5 127.1,99.2 152.8,95.6 178.5,91.0 204.2,83.4 229.9,100.6 255.6,84.2 281.3,70.6 307.0,68.3 332.7,67.5 358.3,68.9 384.0,62.3 409.7,52.8 435.4,48.3 461.1,45.4 486.8,45.2 512.5,47.5 538.2,41.5 563.9,41.3 589.6,39.4 615.3,39.5 641.0,40.4" stroke="#cc6a27" stroke-width="2.7" fill="none" stroke-dasharray="6 4"></polyline><polyline points="50.0,125.8 75.7,122.4 101.4,107.2 127.1,102.7 152.8,92.4 178.5,87.2 204.2,88.2 229.9,110.6 255.6,78.7 281.3,67.1 307.0,60.5 332.7,61.0 358.3,65.0 384.0,56.5 409.7,52.2 435.4,46.3 461.1,43.5 486.8,45.7 512.5,44.5 538.2,42.2 563.9,41.1 589.6,38.6 615.3,40.2 641.0,40.7" stroke="#007d71" stroke-width="2.7" fill="none" stroke-dasharray="none"></polyline><circle cx="589.61" cy="38.58" r="4.8" fill="#007d71" stroke="#fff" stroke-width="1.5"></circle><text x="635" y="15" fill="#007d71" font-weight="bold" text-anchor="end">第 22 轮　81.09%</text></svg>
 <p class="fine">图 2　种子 42 的局部 IoU。按 636 个开发裁块的平均 IoU 选轮，同分取较早轮。RGB 在第 22 轮达到 81.09%。整图 Mask AP 另行计算。</p>
-<div id="recheck" class="fine" role="textbox" aria-label="同机重复训练的实际结果" contenteditable="plaintext-only" spellcheck="false"></div>
 </article><div class="foot"><span>RF-DETR　/　街景汽车实例分割与边界细化</span><strong>03　/　09</strong></div></section><section class="page"><div class="head"><span>中国科学技术大学　·　计算机视觉课程设计</span><span>03　评价规则与消融</span></div><article><h2>输入信息的消融与方案选择</h2>
 <p class="lead">先在开发集选择输入方案，再按事先锁定的标准做主复核。另用一批图直接检验原图细节的作用。</p>
 <h3>开发集选型</h3>
@@ -145,6 +144,7 @@ pre{background:#f1f5f4;color:#173f48;padding:3mm 3.6mm;line-height:1.56;margin:2
 <h3>固定阈值下的匹配结果</h3>
 <table class="tight"><thead><tr><th>掩膜匹配</th><th>匹配 TP</th><th>误报 FP</th><th>漏检 FN</th><th>精确率</th><th>召回率</th><th>F1</th></tr></thead><tbody><tr><td>B42</td><td>1,364</td><td>219</td><td>1,406</td><td>86.17%</td><td>49.24%</td><td>62.67%</td></tr><tr class="hi"><td>RGB42</td><td>1,420</td><td>163</td><td>1,350</td><td>89.70%</td><td>51.26%</td><td>65.24%</td></tr></tbody></table>
 <p class="fine">置信度至少 0.40，掩膜 IoU 至少 0.50。精确率 = TP / (TP + FP)，召回率 = TP / (TP + FN)，F1 为两者的调和平均。掩膜匹配净增 56 个，检测器没有新增候选框。</p>
+<div id="recheck" class="fine" role="textbox" aria-label="不同 IoU 门槛下的候选匹配分析" contenteditable="plaintext-only" spellcheck="false"></div>
 <h3>城市与目标大小</h3>
 <table class="tight"><thead><tr><th>城市</th><th>全部图</th><th>整体 Mask AP</th><th>相邻图</th><th>相邻图边界 AP</th></tr></thead><tbody><tr><td>Frankfurt</td><td>164</td><td>32.69 → 39.92</td><td>146</td><td>5.39 → 16.00</td></tr><tr><td>Münster</td><td>105</td><td>33.86 → 41.73</td><td>90</td><td>6.62 → 18.60</td></tr><tr><td>Lindau</td><td>31</td><td>47.63 → 53.07</td><td>20</td><td>11.42 → 21.29</td></tr></tbody></table>
 <p>按 COCO 面积分组，小车 Mask AP 从 2.18 升至 4.92，中等车从 33.70 升至 45.42，大车从 81.29 升至 85.86。小车分割仍较困难。</p>
@@ -181,13 +181,13 @@ pre{background:#f1f5f4;color:#173f48;padding:3mm 3.6mm;line-height:1.56;margin:2
 <h3>运行环境与数据</h3>
 <p>Windows 11、RTX 3060 Laptop 6 GB、16 GB 内存，Python 3.13 x64、PyTorch 2.11.0+cu128、torchvision 0.26.0+cu128。训练需支持 CUDA BF16。按 <a href="https://www.cityscapes-dataset.com/downloads/" rel="noreferrer" target="_blank">Cityscapes 官网</a>条款取得 <code>leftImg8bit_trainvaltest.zip</code> 和 <code>gtFine_trainvaltest.zip</code>，放在同一目录。源码包不含数据或权重。</p>
 <h3>使用已发布权重复核 300 图</h3>
-<p>保持 03_工程源码与 04_模型实验同级。课程核验可向本组索取 B42.pt 和 RGB42.pt（<a href="https://github.com/saul-goodman-12/RF-CityCars/releases/tag/v4.0" rel="noreferrer" target="_blank">组内下载</a>需授权）。将两者放入 04 的 weights 目录。按 04 的 README 配置 $py，在该目录执行并替换路径。</p>
+<p>保持 03_工程源码与 04_模型实验同级。组内复跑和课程核验可向本组单独索取 B42.pt 和 RGB42.pt。将两者放入 04 的 weights 目录。按 04 的 README 配置 $py，在该目录执行并替换路径。</p>
 <pre>&amp; $py prepare_data.py --source "D:\datasets\Cityscapes" --batch main300
 &amp; $py predict.py --input .\local_data\main300\images --model 384 --size 384 --head RGB42
 &amp; $py score.py --run ".\my_runs\本次时间戳"</pre>
 <p class="fine">以上仅推理并计算 Mask AP 和 Box AP。完整结果应含 300 图、2,770 辆车。原实验计算边界 AP 和配对区间的代码见 03_工程源码下的 citycars_refine/score.py 与 comparisons.py。</p>
 <h3>从头重建主实验会启动多次训练</h3>
-<p>在 03_工程源码的独立副本内按 README 配置环境并重设 $py，将<a href="https://repo.roboflow.com/rfdetr/rf-detr-seg-s-ft.pth" rel="noreferrer" target="_blank">官方预训练参数</a>保存至 <code>weights\rf-detr-seg-small.pt</code>。以下命令重建历史主实验，单次细化器复现无需执行。</p>
+<p>在 03_工程源码的独立副本内按 README 配置环境并重设 $py，将<a href="https://repo.roboflow.com/rfdetr/rf-detr-seg-s-ft.pth" rel="noreferrer" target="_blank">官方预训练参数</a>保存至 <code>weights\rf-detr-seg-small.pt</code>。以下为历史训练命令，本轮分析只读存档，无需执行。</p>
 <pre>&amp; $py -B .\citycars_refine\run_course.py all --archives "D:\datasets\Cityscapes"</pre>
 <p class="fine">局部训练按开发集裁块平均 IoU 选轮，整图 AP 仅归属实际参加评分的权重。其他机器上完整重建尚未验证，补充分析见 03 的 supplement/README.md。</p>
 </article><div class="foot"><span>RF-DETR　/　街景汽车实例分割与边界细化</span><strong>08　/　09</strong></div></section><section class="page"><div class="head"><span>中国科学技术大学　·　计算机视觉课程设计</span><span>08　归属与来源</span></div><article><h2>工作归属与成员贡献</h2>
