@@ -1,0 +1,395 @@
+{
+  "scope": "Exploratory, on fixed one-to-one box matches. Other=at least one pixel of any other non-crowd annotated car inside the native crop. Per-instance mean IoU and pooled counts of other-car inclusion, alongside true target retention. Counts are candidate-pixel decisions, not necessarily unique image pixels. Resample whole images 1000 times. Units percent or percentage points. Not the same as adjacency or AP. No causal interpretation of group differences.",
+  "script": "fba43c55b5e99084827451008b7f4c36d6c1fdc4fdea7090bb0c89ec04ef339f",
+  "table_sha": "96b9d6dab186066e5518d5842c2048b023709e07055db5a2d924b3b1c3788ead",
+  "with_other": {
+    "targets": 1163,
+    "images": 197,
+    "target_pixels": 28969778,
+    "other_pixels": 14292062,
+    "points": {
+      "B384": {
+        "mean_iou": 77.15800234218239,
+        "pooled_target_recall": 95.53760819292437,
+        "pooled_other_claimed": 5.1019090177470545
+      },
+      "RGB42": {
+        "mean_iou": 82.27727958242016,
+        "pooled_target_recall": 95.40989233676558,
+        "pooled_other_claimed": 4.088059511636599
+      },
+      "Direct42": {
+        "mean_iou": 79.8699025578887,
+        "pooled_target_recall": 94.92742056911862,
+        "pooled_other_claimed": 4.608138419774558
+      },
+      "Photo42": {
+        "mean_iou": 78.00898612812412,
+        "pooled_target_recall": 93.40975964676015,
+        "pooled_other_claimed": 11.216191197603257
+      },
+      "Direct73": {
+        "mean_iou": 80.8307934072057,
+        "pooled_target_recall": 95.56610340610825,
+        "pooled_other_claimed": 4.563883084190371
+      },
+      "Photo73": {
+        "mean_iou": 79.06216775273232,
+        "pooled_target_recall": 92.96568996835254,
+        "pooled_other_claimed": 8.438068628585574
+      },
+      "Direct101": {
+        "mean_iou": 79.63852451176383,
+        "pooled_target_recall": 95.61442272702263,
+        "pooled_other_claimed": 5.204469446046343
+      },
+      "Photo101": {
+        "mean_iou": 78.29956041600573,
+        "pooled_target_recall": 92.54544511870267,
+        "pooled_other_claimed": 9.823075214759074
+      }
+    },
+    "differences": {
+      "RGB42-B384": {
+        "mean_iou": {
+          "diff": 5.119277240237778,
+          "interval": [
+            4.7230096707519,
+            5.523153128408807
+          ]
+        },
+        "pooled_target_recall": {
+          "diff": -0.12771585615878678,
+          "interval": [
+            -0.2771476969245576,
+            0.036745475927517285
+          ]
+        },
+        "pooled_other_claimed": {
+          "diff": -1.0138495061104553,
+          "interval": [
+            -1.2378166640119628,
+            -0.811869178818314
+          ]
+        }
+      },
+      "Direct42-Photo42": {
+        "mean_iou": {
+          "diff": 1.860916429764572,
+          "interval": [
+            1.1162616670320147,
+            2.620534955483136
+          ]
+        },
+        "pooled_target_recall": {
+          "diff": 1.5176609223584734,
+          "interval": [
+            0.5383600748987035,
+            2.4711628107951342
+          ]
+        },
+        "pooled_other_claimed": {
+          "diff": -6.608052777828699,
+          "interval": [
+            -8.032686357287393,
+            -5.175214423344253
+          ]
+        }
+      },
+      "Direct73-Photo73": {
+        "mean_iou": {
+          "diff": 1.7686256544733823,
+          "interval": [
+            1.067266203253358,
+            2.455068134214221
+          ]
+        },
+        "pooled_target_recall": {
+          "diff": 2.6004134377557193,
+          "interval": [
+            1.6392077233324636,
+            3.57221892594242
+          ]
+        },
+        "pooled_other_claimed": {
+          "diff": -3.8741855443952034,
+          "interval": [
+            -4.966630794297935,
+            -2.8053192863495147
+          ]
+        }
+      },
+      "Direct101-Photo101": {
+        "mean_iou": {
+          "diff": 1.3389640957581008,
+          "interval": [
+            0.5996017017029217,
+            2.124029247861144
+          ]
+        },
+        "pooled_target_recall": {
+          "diff": 3.0689776083199547,
+          "interval": [
+            1.7213205048527525,
+            4.410494903227889
+          ]
+        },
+        "pooled_other_claimed": {
+          "diff": -4.61860576871273,
+          "interval": [
+            -6.011522552001402,
+            -3.062000180501874
+          ]
+        }
+      }
+    }
+  },
+  "no_other": {
+    "targets": 184,
+    "images": 132,
+    "target_pixels": 5118365,
+    "other_pixels": 0,
+    "points": {
+      "B384": {
+        "mean_iou": 82.03563415412248,
+        "pooled_target_recall": 96.51498085814514
+      },
+      "RGB42": {
+        "mean_iou": 86.6203266859775,
+        "pooled_target_recall": 95.99839011090455
+      },
+      "Direct42": {
+        "mean_iou": 85.32015148440198,
+        "pooled_target_recall": 95.81163125333968
+      },
+      "Photo42": {
+        "mean_iou": 84.54854089000091,
+        "pooled_target_recall": 94.5336450214082
+      },
+      "Direct73": {
+        "mean_iou": 86.0181097383597,
+        "pooled_target_recall": 96.45437556719773
+      },
+      "Photo73": {
+        "mean_iou": 84.49237405335688,
+        "pooled_target_recall": 93.51075978364184
+      },
+      "Direct101": {
+        "mean_iou": 85.26051131929871,
+        "pooled_target_recall": 96.48014551521824
+      },
+      "Photo101": {
+        "mean_iou": 84.31767623254426,
+        "pooled_target_recall": 93.30669071080315
+      }
+    },
+    "differences": {
+      "RGB42-B384": {
+        "mean_iou": {
+          "diff": 4.584692531855026,
+          "interval": [
+            3.871635399323294,
+            5.408470275278203
+          ]
+        },
+        "pooled_target_recall": {
+          "diff": -0.5165907472405848,
+          "interval": [
+            -0.8040748253762497,
+            -0.20118898864336657
+          ]
+        }
+      },
+      "Direct42-Photo42": {
+        "mean_iou": {
+          "diff": 0.7716105944010678,
+          "interval": [
+            -0.12084878399215596,
+            1.5622515753734325
+          ]
+        },
+        "pooled_target_recall": {
+          "diff": 1.2779862319314788,
+          "interval": [
+            -0.23895499794444994,
+            2.8018818591996726
+          ]
+        }
+      },
+      "Direct73-Photo73": {
+        "mean_iou": {
+          "diff": 1.5257356850028145,
+          "interval": [
+            0.7054551538094253,
+            2.324671259796249
+          ]
+        },
+        "pooled_target_recall": {
+          "diff": 2.9436157835558845,
+          "interval": [
+            1.3513172429461893,
+            5.006238550096703
+          ]
+        }
+      },
+      "Direct101-Photo101": {
+        "mean_iou": {
+          "diff": 0.9428350867544566,
+          "interval": [
+            0.028064026080656397,
+            1.8317763579072825
+          ]
+        },
+        "pooled_target_recall": {
+          "diff": 3.173454804415087,
+          "interval": [
+            1.2707205216939652,
+            5.907299457523925
+          ]
+        }
+      }
+    }
+  },
+  "all": {
+    "targets": 1347,
+    "images": 224,
+    "target_pixels": 34088143,
+    "other_pixels": 14292062,
+    "points": {
+      "B384": {
+        "mean_iou": 77.82428612347182,
+        "pooled_target_recall": 95.68436156818517,
+        "pooled_other_claimed": 5.1019090177470545
+      },
+      "RGB42": {
+        "mean_iou": 82.87053917191875,
+        "pooled_target_recall": 95.4982558011447,
+        "pooled_other_claimed": 4.088059511636599
+      },
+      "Direct42": {
+        "mean_iou": 80.61440575200784,
+        "pooled_target_recall": 95.0601855900452,
+        "pooled_other_claimed": 4.608138419774558
+      },
+      "Photo42": {
+        "mean_iou": 78.90228833761584,
+        "pooled_target_recall": 93.57851203569523,
+        "pooled_other_claimed": 11.216191197603257
+      },
+      "Direct73": {
+        "mean_iou": 81.53938004783852,
+        "pooled_target_recall": 95.69947826140016,
+        "pooled_other_claimed": 4.563883084190371
+      },
+      "Photo73": {
+        "mean_iou": 79.80393312713089,
+        "pooled_target_recall": 93.0475326860721,
+        "pooled_other_claimed": 8.438068628585574
+      },
+      "Direct101": {
+        "mean_iou": 80.4064870749312,
+        "pooled_target_recall": 95.74441177391212,
+        "pooled_other_claimed": 5.204469446046343
+      },
+      "Photo101": {
+        "mean_iou": 79.12163414298651,
+        "pooled_target_recall": 92.6597468216441,
+        "pooled_other_claimed": 9.823075214759074
+      }
+    },
+    "differences": {
+      "RGB42-B384": {
+        "mean_iou": {
+          "diff": 5.046253048446928,
+          "interval": [
+            4.702757359912575,
+            5.406280510487555
+          ]
+        },
+        "pooled_target_recall": {
+          "diff": -0.18610576704047332,
+          "interval": [
+            -0.31582672432160275,
+            -0.043665271410343855
+          ]
+        },
+        "pooled_other_claimed": {
+          "diff": -1.0138495061104553,
+          "interval": [
+            -1.2378166640119628,
+            -0.811869178818314
+          ]
+        }
+      },
+      "Direct42-Photo42": {
+        "mean_iou": {
+          "diff": 1.7121174143919973,
+          "interval": [
+            1.0620021719102255,
+            2.354501602452631
+          ]
+        },
+        "pooled_target_recall": {
+          "diff": 1.4816735543499675,
+          "interval": [
+            0.6418432031845808,
+            2.3506204318197526
+          ]
+        },
+        "pooled_other_claimed": {
+          "diff": -6.608052777828699,
+          "interval": [
+            -8.032686357287393,
+            -5.175214423344253
+          ]
+        }
+      },
+      "Direct73-Photo73": {
+        "mean_iou": {
+          "diff": 1.7354469207076306,
+          "interval": [
+            1.1030924712848456,
+            2.361088267048588
+          ]
+        },
+        "pooled_target_recall": {
+          "diff": 2.6519455753280567,
+          "interval": [
+            1.7869162554152749,
+            3.5439426486642738
+          ]
+        },
+        "pooled_other_claimed": {
+          "diff": -3.8741855443952034,
+          "interval": [
+            -4.966630794297935,
+            -2.8053192863495147
+          ]
+        }
+      },
+      "Direct101-Photo101": {
+        "mean_iou": {
+          "diff": 1.2848529319446982,
+          "interval": [
+            0.6215181839445798,
+            1.9634390137248685
+          ]
+        },
+        "pooled_target_recall": {
+          "diff": 3.084664952268014,
+          "interval": [
+            1.8751307814783682,
+            4.326810951722673
+          ]
+        },
+        "pooled_other_claimed": {
+          "diff": -4.61860576871273,
+          "interval": [
+            -6.011522552001402,
+            -3.062000180501874
+          ]
+        }
+      }
+    }
+  }
+}

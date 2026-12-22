@@ -1,0 +1,26 @@
+{
+  "names": {
+    "1": "person",
+    "2": "bicycle",
+    "3": "car",
+    "4": "motorcycle",
+    "6": "bus",
+    "7": "train",
+    "8": "truck"
+  },
+  "Gate": "At 384/672 only apply RGB42 to candidates at score >=.40 instead of .20. Keep all original predictions, unmodified if skipped. This is NOT deleting low-score detections.",
+  "Guided": "No training. Local grayscale guided image filter using native ROI image scaled to [0,1] to guide native coarse mask. Radius 8 and eps 0.01, threshold >.5, reflect-101 borders. One setting; no hyperparameter search.",
+  "timing": [
+    "B384",
+    "Gate384",
+    "RGB384",
+    "B672",
+    "Gate672",
+    "RGB672",
+    "B864",
+    "Guided384"
+  ],
+  "schedule": "First 32 files, 8 rounds at batch 1 in Latin rotation on each frame, warmed-up, shared models, no parallel training, CUDA synchronization. Includes preprocessing, detector, postprocessing, optional refinement. Excludes file decoding, metric encoding and rendering. Median and p95 and paired timing by image. Timing-only contrasts no model selection.",
+  "resolution": "Also test B864, a larger multiple of 96, to check the accuracy/cost comparison at higher resolution. Each competing resolution can change detections.",
+  "metric": "COCO style single-class AP points. For each variant score all frames and boundary AP in frames having adjacent cars. Box-matched local pair error at score >=.4, IoU >=.5. Correctness checks: direct mask AP vs pycocotools, fixed boxes and scores, same held-out filenames in all arms."
+}

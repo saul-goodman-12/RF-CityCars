@@ -1,0 +1,123 @@
+{
+  "all": {
+    "n": 1468,
+    "eligible": 1468,
+    "images": 277,
+    "better": 1294,
+    "equal": 0,
+    "worse": 174,
+    "B_iou": 0.7727574987051365,
+    "RGB_iou": 0.8267424954238969,
+    "median_change": 0.04073037080006803,
+    "pixels_fixed": 1510358,
+    "pixels_harmed": 776481,
+    "correct_share": 0.6604566390550449,
+    "add_fixed": 460839,
+    "remove_fixed": 1049519,
+    "add_wrong": 325303,
+    "remove_wrong": 451178
+  },
+  "source_sha": [
+    "12b4cc18cc74e82cb2c19736a52dcfeb3ae3d941c9ef01e0ad1b6dbaeb013079",
+    "a150010c12e13612b848bb7989b80d06196768d9f1bcc7dfedac0e412a13510a"
+  ],
+  "objects": 2770,
+  "scope": "Supplementary, same 300. One-to-one by fixed score>=.4, bbox IoU>=.5. Pixel events per instance, not unique scene pixels.",
+  "distance": "Bins of 4*abs(native sign-restored skip) after 128 resize and interpolation. Not native image pixels or distance to GT.",
+  "bins": [
+    {
+      "skip_times4": "(0,2]",
+      "available": 5404787,
+      "moved": 1272814,
+      "correct": 826642,
+      "incorrect": 446172,
+      "change_rate": 0.23549753209515933,
+      "correct_share": 0.6494601724996739
+    },
+    {
+      "skip_times4": "(2,4]",
+      "available": 6506607,
+      "moved": 415276,
+      "correct": 271363,
+      "incorrect": 143913,
+      "change_rate": 0.0638237410066414,
+      "correct_share": 0.6534521619356766
+    },
+    {
+      "skip_times4": "(4,8]",
+      "available": 13022515,
+      "moved": 281375,
+      "correct": 182637,
+      "incorrect": 98738,
+      "change_rate": 0.021606809437347548,
+      "correct_share": 0.6490875166592626
+    },
+    {
+      "skip_times4": "(8,infty)",
+      "available": 60444637,
+      "moved": 317374,
+      "correct": 229716,
+      "incorrect": 87658,
+      "change_rate": 0.005250656067303374,
+      "correct_share": 0.7238022018186745
+    }
+  ],
+  "small": {
+    "n": 100,
+    "eligible": 100,
+    "images": 78,
+    "better": 83,
+    "equal": 0,
+    "worse": 17,
+    "B_iou": 0.4999426875546913,
+    "RGB_iou": 0.5979626490983221,
+    "median_change": 0.09579311156435255,
+    "pixels_fixed": 26876,
+    "pixels_harmed": 13905,
+    "correct_share": 0.6590323925357396,
+    "add_fixed": 10203,
+    "remove_fixed": 16673,
+    "add_wrong": 9099,
+    "remove_wrong": 4806
+  },
+  "medium": {
+    "n": 729,
+    "eligible": 729,
+    "images": 238,
+    "better": 654,
+    "equal": 0,
+    "worse": 75,
+    "B_iou": 0.7050527767250119,
+    "RGB_iou": 0.7792936910993217,
+    "median_change": 0.06936156549166583,
+    "pixels_fixed": 448974,
+    "pixels_harmed": 175437,
+    "correct_share": 0.719036019544819,
+    "add_fixed": 150647,
+    "remove_fixed": 298327,
+    "add_wrong": 80878,
+    "remove_wrong": 94559
+  },
+  "large": {
+    "n": 639,
+    "eligible": 639,
+    "images": 229,
+    "better": 557,
+    "equal": 0,
+    "worse": 82,
+    "B_iou": 0.8926921206747067,
+    "RGB_iou": 0.9166770227872347,
+    "median_change": 0.02241239184157262,
+    "pixels_fixed": 1034508,
+    "pixels_harmed": 587139,
+    "correct_share": 0.6379366162919551,
+    "add_fixed": 299989,
+    "remove_fixed": 734519,
+    "add_wrong": 235326,
+    "remove_wrong": 351813
+  },
+  "paired_iou_interval": [
+    0.050173331194686505,
+    0.057465898009883984
+  ]
+}

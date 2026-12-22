@@ -1,0 +1,2 @@
+﻿image,ann,index,score,gt_pixels,B_iou,RGB_iou,delta,eligible,add_right,add_wrong,remove_right,remove_wrong
+1126,2242,0,0.8671875,106559,0.8128518873244479,0.6646874299798342,-0.1481644573446137,1,3805,6231,1912,17487

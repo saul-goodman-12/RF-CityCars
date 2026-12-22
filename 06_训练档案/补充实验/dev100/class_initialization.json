@@ -1,0 +1,39 @@
+{
+  "source": "official COCO car index 3 to local index 0",
+  "split": "valid",
+  "fit_steps": 0,
+  "legacy": {
+    "digest": "8587cce655e71f9d0c7f7d4b4c3af62f48e25b9eb3f67a9c7337e10844143e64",
+    "metrics": {
+      "val/mAP_50_95": 0.009108911268413067,
+      "val/mAP_50": 0.009900989942252636,
+      "val/mAP_75": 0.009900989942252636,
+      "val/mAR": 0.004133180249482393,
+      "val/segm_mAP_50_95": 0.009158415719866753,
+      "val/segm_mAP_50": 0.009900989942252636,
+      "val/F1": 0.00913241971284151,
+      "val/precision": 0.800000011920929,
+      "val/recall": 0.004592422395944595
+    }
+  },
+  "changed_tensors": [
+    "class_embed.bias",
+    "class_embed.weight",
+    "transformer.enc_out_class_embed.0.bias",
+    "transformer.enc_out_class_embed.0.weight"
+  ],
+  "car": {
+    "digest": "7fc8861893de842e5f877d7be202936d659a4a62ed16184074513122aa4cac43",
+    "metrics": {
+      "val/mAP_50_95": 0.46976664662361145,
+      "val/mAP_50": 0.715167224407196,
+      "val/mAP_75": 0.49237796664237976,
+      "val/mAR": 0.5492537021636963,
+      "val/segm_mAP_50_95": 0.36607858538627625,
+      "val/segm_mAP_50": 0.5994630455970764,
+      "val/F1": 0.6652748584747314,
+      "val/precision": 0.8445229530334473,
+      "val/recall": 0.5487945079803467
+    }
+  }
+}

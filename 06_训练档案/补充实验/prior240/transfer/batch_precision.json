@@ -1,0 +1,33 @@
+{
+  "selected": [
+    7004,
+    7008,
+    7012,
+    7013,
+    7014,
+    7015,
+    7017,
+    7021,
+    7022,
+    7026,
+    7028,
+    7032
+  ],
+  "results": {
+    "bf16": {
+      "logits_differ": 86,
+      "candidates": 183,
+      "any_output_difference": 34,
+      "changed_pixels": 200,
+      "max_logit_difference": 0.0625
+    },
+    "fp32": {
+      "logits_differ": 86,
+      "candidates": 183,
+      "any_output_difference": 0,
+      "changed_pixels": 0,
+      "max_logit_difference": 5.707144737243652e-06
+    }
+  },
+  "context": "First affected frames in locked order. Pixel-identical 6-plane car cutouts, same weights. Change batch composition only. Not an estimate of overall performance or cross-machine reproducibility."
+}

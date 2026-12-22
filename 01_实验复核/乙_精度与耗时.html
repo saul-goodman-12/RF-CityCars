@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RF-DETR　局部细化的精度与推理耗时</title>
+<style>
+:root{--ink:#112f45;--tex:#425f70;--green:#006b61;--amber:#ae481b;--b:#c9dadd;--light:#eff5f5}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);background:#edf3f4;font:16px/1.72 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1480px;margin:18px auto 64px;padding:0 20px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:14px}
+.controls b{font-size:18px}.controls span{color:var(--tex)}
+button,select{font:inherit;color:var(--ink);border:1px solid #a3bbc1;background:white;padding:8px 18px;border-radius:5px;cursor:pointer}
+button[aria-pressed="true"]{color:#fff;background:var(--green);border-color:var(--green)}
+select:hover,button:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d57931;outline-offset:3px}
+#chart{background:white;width:100%;height:auto;display:block;font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+#chart text{fill:var(--ink)}#chart .teal{fill:var(--green)}#chart .muted{fill:var(--tex)}#chart .orange{fill:var(--amber)}#chart .bold{font-weight:700}
+#chart [data-frame]{cursor:pointer;transition:stroke-width .1s}#chart [data-frame]:hover{stroke:var(--ink);stroke-width:3}
+.scroll{overflow-x:auto}section{background:#fff;border-top:1px solid #cbdbde;margin-top:15px;padding:28px 44px}
+h1{font-size:23px;margin:0}h2{font-size:22px;margin:0 0 8px}h3{font-size:18px;margin:21px 0 8px}
+p{margin:6px 0 12px}strong,a{color:var(--green)}a{font-weight:700;text-underline-offset:4px}
+.sub{color:var(--tex);font-size:14px}.linkline{padding-top:12px;margin-top:18px;border-top:1px solid var(--b)}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:15px}th,td{padding:9px 14px;border-bottom:1px solid #dce7e9;white-space:nowrap}
+th{background:#eff4f5;color:#344f63}th:first-child,td:first-child{text-align:left}tr.highlight{background:#e4f4ef}
+summary{color:var(--green);font-weight:bold;cursor:pointer}details{margin:18px 0 5px}details[open] summary{margin:0 0 10px}
+.frame{display:flex;gap:16px;align-items:center;flex-wrap:wrap}#ex{color:#124a43;background:#ecf7f3;font-size:16px;padding:12px 18px;margin:14px 0 8px;border-left:3px solid var(--green)}
+.foot{font-size:14px;overflow-wrap:anywhere;color:var(--tex)}
+@media(max-width:850px){main{padding:0 9px}section{padding:18px 14px}#chart{min-width:980px}body{font-size:15px}button,select{font-size:14px;padding:8px}h1{font-size:20px}.controls span{font-size:14px}th,td{padding:7px 9px}}
+@media print{@page{size:landscape;margin:6mm}body,main{background:white;margin:0;padding:0}.controls,section{display:none}#chart{width:100%;min-width:0}.scroll{overflow:visible}}
+</style></head>
+<body><main>
+<div class="controls"><div><h1>同一批图，固定训练权重，比较三种推理方式</h1><span>选择基础模型的训练尺寸。图上每个点代表一张计时图片，点击可看原始耗时。</span></div><div><button id="t384" aria-pressed="false">384 训练</button> <button id="t672" aria-pressed="true">672 训练</button></div></div>
+<div class="scroll"><svg id="chart" viewBox="0 0 1440 810" role="img" aria-label="同一批街景图的分割精度和推理耗时对照"></svg></div>
+<section><div class="frame"><h2>逐图核算</h2><label>图号　<select id="choose"></select></label><button id="few">看裁剪较少的图</button><button id="many">看裁剪最多的图</button></div>
+<div id="ex" aria-live="polite"></div>
+<p class="sub">同一张图每个设置测 8 次，先取各自的中位数再相减。图上负值表示局部细化比直接 864 更快。候选数指送入细化器的裁剪块数，一辆车可能对应多个候选。</p>
+<details><summary>展开 32 张计时图的逐图中位耗时</summary><div class="scroll"><table id="byframe"></table></div></details>
+<h3>为什么只增加约 0.74% 的参数却明显变慢？</h3>
+<p id="gm"></p>
+<p>将固定 128 × 128 裁剪数量记作 K，细化网络的卷积计算量约为 <strong>0.522 × K GMAC</strong>。每次乘加记作一次 MAC。一次最多能并行处理 32 块，实际耗时还包含筛选、裁剪、距离变换、数据传输和掩膜写回。不能直接用参数增幅推算时间增幅。</p>
+</section>
+<section><h2>结论取决于参照方法</h2><div class="scroll"><table id="diffs"></table></div>
+<p class="sub">差值统一按“672 加细化减去参照”计算。方括号为 1,000 次整图配对重抽得到的 95% 区间。AP 差值为正表示细化得分更高，时差为负表示细化更快。</p>
+<p id="meaning"></p><p id="together"></p>
+<p class="sub">上图比较各方案所有 256 次记录的总体中位数和 P95。此表的配对时差则对 32 个逐图差值取中位数，两种统计通常不同。P95 是耗时的第 95 百分位数，与精度差的 95% 区间含义不同。</p>
+<details><summary>查看按裁剪数量划分的耗时结果及统计限制</summary><div class="scroll"><table id="fewer"></table></div>
+<p>这些分组沿用之前的候选数区间，只对本页的 32 张图片做事后描述。图片来自同一批新 240 图。样本少，不能把 8 或 24 个候选设成普适的切换规则。也没有在 32 张图上重算 AP。</p></details></section>
+<section><h2>论文中怎样讨论额外开销？</h2>
+<h3><a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Tang_Look_Closer_To_Segment_Better_Boundary_Patch_Refinement_for_Instance_CVPR_2021_paper.pdf#page=6" target="_blank" rel="noopener">BPR　CVPR 2021，表 4 和表 5</a></h3>
+<p>Tang 等在 Cityscapes 比较了裁整个实例和只裁边界小块的做法。基线 AP 为 36.4，整实例裁剪按 256、512 输入得到 37.5 和 38.7。边界块方案的输入从 128 增到 256 时，AP 由 39.8 升至 40.0，细化网络吞吐量从约 9.4 降至 4.1 FPS。表 5 的速度只包括细化网络，不能当成完整系统速度。</p>
+<h3><a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Zhang_RefineMask_Towards_High-Quality_Instance_Segmentation_With_Fine-Grained_Features_CVPR_2021_paper.pdf#page=6" target="_blank" rel="noopener">RefineMask　CVPR 2021，表 1 和表 2</a></h3>
+<p>Zhang 等在 COCO val2017 上使用 R50-FPN、相同训练计划和单卡 Tesla V100。Mask R-CNN 与 RefineMask 的 AP 分别为 34.7 和 37.3，吞吐量分别为 15.7 和 11.4 FPS。这篇适合参考如何同时报告精度与速度。</p>
+<h3><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/fc0cc55dca3d791c4a0bb2d8ddeefe4f-Paper-Conference.pdf#page=10" target="_blank" rel="noopener">SegRefiner　NeurIPS 2023，表 6 与附录 B</a></h3>
+<p>Wang 等按粗掩膜裁出单个目标，再用离散扩散逐步细化。在实例分割实验中，细化从 1 步增加到 6 步，平均耗时从 0.52 增至 2.94 秒每图，Mask AP 从 40.7 提至 41.9。原表未给出 0 步的时间。</p>
+<p class="sub">以上数字只在各论文的实验内比较。硬件、类别、数据规模、评价方式和计时范围均有差异，不能对比绝对数值后声称优于论文。</p>
+<div class="linkline"><strong>答辩时怎样回答</strong><p>我用两个对照分别检验精度和计算成本。固定检测结果，细化器能改善掩膜。允许多花计算时，直接提高推理分辨率也是有竞争力的方案。我们的细化耗时受候选数影响，适合在明确的延迟要求下选择，尚不能宣称有普遍速度优势。</p></div>
+<p class="foot">复核表在 records/fresh240。计时协议见 fresh_protocol.json。crops.csv 摘录原机 detect_T*_fresh.csv 的逐图裁剪数及 conv_work.json 的单次卷积乘加数。全批 240 图用于估计计算量，前 32 图用于计时。单张推理从解码后图像计至 GPU 上的原图尺寸掩膜，含预处理及细化，不含读盘、模型加载、写盘或评分。两份基础权重和细化器均驻留，先预热再轮换次序，计时前后同步 GPU。每个训练尺寸对应一份基础权重。所有图表可离线阅读，论文链接需联网。</p></section>
+</main><script>
+'use strict';
+const data={"384":{"methods":[{"ap":48.44250096422031,"edge":17.758581334922685,"box":60.25237846881698,"p50":81.11515000928193,"p95":90.17474997381214},{"ap":52.875198165174794,"edge":23.603867036907815,"box":60.25237846881698,"p50":110.8016500074882,"p95":151.7697999952361},{"ap":51.697624734703815,"edge":22.293054209827737,"box":63.2363350266695,"p50":123.76714998390526,"p95":135.71954998769797}],"ci":[{"ap":{"delta":4.432697200954486,"lo":3.9500913155992334,"hi":4.939018838955943},"edge":{"delta":5.84528570198513,"lo":4.95911682617788,"hi":6.6533822847336985},"paired":{"delta":30.405049983528443,"lo":20.50497499294579,"hi":41.736650018719956},"faster":0,"p50":29.686499998206273,"p50pct":36.5979721356729,"p95":61.59505002142396,"p95pct":68.30631639046621},{"ap":{"delta":1.1775734304709786,"lo":0.5955508841822823,"hi":1.835265303321805},"edge":{"delta":1.3108128270800776,"lo":0.48238460046479553,"hi":2.2902332635671057},"paired":{"delta":-12.225700003909878,"lo":-23.175750015070662,"hi":-7.425449992297217},"faster":24,"p50":-12.96549997641705,"p50pct":-10.47571991283882,"p95":16.050250007538125,"p95pct":11.826041280709351}],"frames":[{"i":9001,"c":11,"ms":[79.52575001399964,102.1586999995634,122.73225001990795],"delta":-20.573550020344555},{"i":9002,"c":28,"ms":[82.9989000048954,124.98510000295937,125.01474999589846],"delta":-0.02964999293908477},{"i":9003,"c":0,"ms":[81.63394997245632,85.98000000347383,123.96384996827692],"delta":-37.983849964803085},{"i":9004,"c":13,"ms":[81.93730001221411,112.44194998289458,122.70209999405779],"delta":-10.260150011163205},{"i":9005,"c":15,"ms":[75.48369999858551,105.78914999496192,120.78439997276291],"delta":-14.995249977800995},{"i":9006,"c":31,"ms":[76.79135000216775,129.91770001826808,123.6463499662932],"delta":6.271350051974878},{"i":9007,"c":2,"ms":[73.7280999601353,90.82835001754574,123.15194998518564],"delta":-32.32359996763989},{"i":9008,"c":2,"ms":[84.22344998689368,93.48049998516217,120.73140000575222],"delta":-27.250900020590052},{"i":9009,"c":4,"ms":[78.28854999388568,92.60105001158081,123.1069499917794],"delta":-30.505899980198592},{"i":9010,"c":7,"ms":[82.5308000203222,103.61449999618344,122.71510000573471],"delta":-19.100600009551272},{"i":9011,"c":3,"ms":[75.22644998971373,93.60344999004155,123.580849962309],"delta":-29.97739997226745},{"i":9012,"c":25,"ms":[75.90519997756928,117.64184999628924,124.64600001112558],"delta":-7.004150014836341},{"i":9013,"c":40,"ms":[75.35625001764856,156.22390000498854,127.45080000604503],"delta":28.773099998943508},{"i":9014,"c":12,"ms":[85.01439998508431,107.83290001563728,124.25960000837222],"delta":-16.42669999273494},{"i":9015,"c":15,"ms":[81.36859998921864,113.88894999981858,126.15730002289638],"delta":-12.2683500230778},{"i":9016,"c":1,"ms":[78.07674998184666,94.75129999918863,124.20775002101436],"delta":-29.45645002182573},{"i":9017,"c":19,"ms":[81.69859999907203,115.35000000731088,122.97159997979179],"delta":-7.621599972480908},{"i":9018,"c":31,"ms":[83.0543499905616,130.1287999667693,124.96980000287294],"delta":5.158999963896349},{"i":9019,"c":2,"ms":[80.64774997183122,91.86970003065653,124.96535002719611],"delta":-33.09564999653958},{"i":9020,"c":31,"ms":[83.69509998010471,131.0683500196319,125.20950002362952],"delta":5.858849996002391},{"i":9021,"c":39,"ms":[79.64824998634867,153.13809999497607,125.36315000033937],"delta":27.7749499946367},{"i":9022,"c":5,"ms":[84.56240000668913,98.5058500082232,126.55545002780855],"delta":-28.04960001958534},{"i":9023,"c":18,"ms":[83.06465001078323,110.82920001354069,124.98500000219792],"delta":-14.155799988657236},{"i":9024,"c":22,"ms":[72.69285002257675,118.67290001828223,129.21554999775253],"delta":-10.542649979470298},{"i":9025,"c":21,"ms":[76.97525000548922,122.36774998018518,117.3218000039924],"delta":5.045949976192787},{"i":9026,"c":34,"ms":[80.45324997510761,142.80374997179024,122.34134998288937],"delta":20.46239998890087},{"i":9027,"c":23,"ms":[79.47915000841022,114.06380002154037,121.48925001383759],"delta":-7.425449992297217},{"i":9028,"c":1,"ms":[79.69109999248758,92.08579995902255,123.57960001099855],"delta":-31.493800051975995},{"i":9029,"c":21,"ms":[84.13510001264513,110.13590000220574,122.3189499869477],"delta":-12.183049984741956},{"i":9030,"c":14,"ms":[80.50355000887066,114.1718500002753,123.7214500142727],"delta":-9.549600013997406},{"i":9031,"c":10,"ms":[74.77960002142936,129.48765000328422,121.2202999740839],"delta":8.267350029200315},{"i":9032,"c":2,"ms":[81.72364998608828,91.76004998153076,124.33344998862594],"delta":-32.57340000709519}],"bands":[{"n":11,"faster":11,"delta":-30.505899980198592},{"n":7,"faster":6,"delta":-12.2683500230778},{"n":6,"faster":5,"delta":-9.082124975975603},{"n":8,"faster":2,"delta":6.065100023988634}],"avg":15.5375,"mac":8.105394176,"peak":57,"total":3729},"672":{"methods":[{"ap":49.95653437093742,"edge":19.68001376345351,"box":61.22604986370086,"p50":80.932999990182,"p95":90.08410001115408},{"ap":53.561769295969505,"edge":24.36144499943857,"box":61.22604986370086,"p50":114.05869998270646,"p95":143.5042499942938},{"ap":53.703774207771794,"edge":25.061362614037137,"box":64.53458821319875,"p50":124.06415000441484,"p95":136.61032503296155}],"ci":[{"ap":{"delta":3.605234925032086,"lo":3.041129417711577,"hi":4.043437043528026},"edge":{"delta":4.6814312359850625,"lo":3.7682759223896927,"hi":5.569373925926024},"paired":{"delta":31.184000021312386,"lo":21.112499991431832,"hi":43.18129995954223},"faster":0,"p50":33.12569999252446,"p50pct":40.92978141986946,"p95":53.42014998313971,"p95pct":59.30030935151187},{"ap":{"delta":-0.1420049118022888,"lo":-0.8189736437606155,"hi":0.41721611474443193},"edge":{"delta":-0.699917614598565,"lo":-1.6960855599776727,"hi":0.18625757530784254},"paired":{"delta":-13.112599976011552,"lo":-25.456200033659115,"hi":-0.1951000012923032},"faster":22,"p50":-10.005450021708384,"p50pct":-8.064739105819319,"p95":6.893924961332232,"p95pct":5.046415752007658}],"frames":[{"i":9001,"c":7,"ms":[81.17779999156483,98.7705999868922,124.22680002055131],"delta":-25.456200033659115},{"i":9002,"c":24,"ms":[83.154200023273,128.8254500250332,122.2334000049159],"delta":6.592050020117313},{"i":9003,"c":0,"ms":[79.9836999794934,84.80364998104051,120.41569998837076],"delta":-35.612050007330254},{"i":9004,"c":15,"ms":[84.91800000774674,114.87575000501238,118.47965000197291],"delta":-3.6038999969605356},{"i":9005,"c":16,"ms":[76.65080000879243,109.4753000070341,127.63745003030635],"delta":-18.16215002327226},{"i":9006,"c":37,"ms":[86.47075001499616,137.37700003548525,124.51840002904646],"delta":12.858600006438792},{"i":9007,"c":3,"ms":[74.9919000081718,96.10439999960363,124.29829998291098],"delta":-28.193899983307347},{"i":9008,"c":2,"ms":[76.22360001550987,92.48329998808913,122.86410000524484],"delta":-30.380800017155707},{"i":9009,"c":3,"ms":[81.37265002005734,92.15149999363348,124.31330000981688],"delta":-32.161800016183406},{"i":9010,"c":6,"ms":[81.32559998193756,104.29230000590906,124.39750001067296],"delta":-20.1052000047639},{"i":9011,"c":2,"ms":[80.10315001592971,94.09470000537112,122.82680001226254],"delta":-28.732100006891415},{"i":9012,"c":22,"ms":[79.8738999874331,123.62559998291545,123.45720001030713],"delta":0.16839997260831296},{"i":9013,"c":47,"ms":[75.16909998957999,177.75225001969375,124.56700002076104],"delta":53.185249998932704},{"i":9014,"c":14,"ms":[82.1023499884177,107.69825000897981,123.62209998536855],"delta":-15.923849976388738},{"i":9015,"c":14,"ms":[79.94354999391362,111.99700002907775,124.10144999739714],"delta":-12.104449968319386},{"i":9016,"c":1,"ms":[85.07834997726604,94.73070001695305,124.08685000264086],"delta":-29.356149985687807},{"i":9017,"c":20,"ms":[81.80035001714714,109.7304499708116,127.33674998162314],"delta":-17.606300010811538},{"i":9018,"c":30,"ms":[81.2517000013031,131.00100003066473,125.79619997995906],"delta":5.204800050705671},{"i":9019,"c":2,"ms":[73.53224998223595,90.40759998606518,128.03364999126643],"delta":-37.62605000520125},{"i":9020,"c":31,"ms":[84.50715002254583,132.95109994942322,124.42229999578558],"delta":8.528799953637645},{"i":9021,"c":31,"ms":[85.30905001680367,139.74899999448098,122.99165001604706],"delta":16.757349978433922},{"i":9022,"c":5,"ms":[83.34015001310036,97.01780002797022,124.31794998701662],"delta":-27.300149959046394},{"i":9023,"c":20,"ms":[82.37330001429655,112.68785002175719,126.8086000054609],"delta":-14.120749983703718},{"i":9024,"c":19,"ms":[81.26050001010299,116.11659996560775,125.74755001696758],"delta":-9.630950051359832},{"i":9025,"c":22,"ms":[78.75054999021813,123.27775001176633,123.12170001678169],"delta":0.15604999498464167},{"i":9026,"c":32,"ms":[77.92665000306442,140.8973500074353,123.01854998804629],"delta":17.87880001938902},{"i":9027,"c":28,"ms":[83.63005000865087,128.37230000877753,123.40075001702644],"delta":4.97154999175109},{"i":9028,"c":1,"ms":[80.68095002090558,89.49670000583865,123.50735001382418],"delta":-34.01065000798553},{"i":9029,"c":22,"ms":[81.20739998412319,116.79555001319386,121.51954998262227],"delta":-4.723999969428405},{"i":9030,"c":15,"ms":[79.53325001290068,117.48324998188764,123.30364997615106],"delta":-5.8203999942634255},{"i":9031,"c":12,"ms":[81.92785002756864,125.10914998711087,125.30424998840317],"delta":-0.1951000012923032},{"i":9032,"c":0,"ms":[79.60029997047968,85.92674997635186,124.25154997617938],"delta":-38.32479999982752}],"bands":[{"n":12,"faster":12,"delta":-29.868475001421757},{"n":5,"faster":5,"delta":-5.8203999942634255},{"n":7,"faster":5,"delta":-9.630950051359832},{"n":8,"faster":0,"delta":10.693699980038218}],"avg":15.845833333333333,"mac":8.266241365333334,"peak":59,"total":3803}}, el=i=>document.getElementById(i);
+const fmt=(v,n=2)=>Math.abs(v).toFixed(n),signed=(v,n=2)=>(v<0?'−':v===0?'':'+')+fmt(v,n),num=(v,n=2)=>(v<0?'−':'')+fmt(v,n);
+let active='672', selected=9001;
+const methodNames=['直接 672','672 加细化','直接 864'];
+function table(id,names,rv){
+  el(id).innerHTML='<thead><tr>'+names.map(i=>'<th>'+i+'</th>').join('')+'</tr></thead><tbody>'+rv.map(a=>'<tr>'+a.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody>';
+}
+function render(){
+ let d=data[active],m=d.methods,q=d.ci[0],u=d.ci[1],is=active==='672';
+ el('t672').setAttribute('aria-pressed',is);el('t384').setAttribute('aria-pressed',!is);
+ let p=[];
+ const add=x=>p.push(x);
+ const t=(x,y,text,size=20,cl='',anchor='start')=>add('<text x="'+x+'" y="'+y+'" class="'+cl+'" text-anchor="'+anchor+'" font-size="'+size+'">'+text+'</text>');
+ const line=(x,y,x2,y2,c='#d6e2e6',w=1,dash='')=>add('<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>');
+ const rect=(x,y,w,h,col)=>add('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'"/>');
+ const dot=(x,y,c,r)=>add('<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>');
+ rect(0,0,1440,810,'#fff');rect(0,0,1440,8,'#066b62');
+ t(55,53,'RF-DETR  /  街景汽车实例分割',20,'teal bold');
+ t(1384,53,'新 240 图    /    '+active+' 训练    /    RTX 3060 Laptop GPU',19,'muted','end');
+ t(54,114,'局部细化改善了掩膜，耗时随候选数量变化',40,'bold');
+ t(56,161,'推理方案',20,'muted bold');t(351,161,'Mask AP',20,'muted bold','end');t(580,161,'含相邻车图边界 AP',20,'muted bold','end');
+ t(648,161,'单图推理耗时（毫秒）',20,'muted bold');
+ dot(1168,154,'#006c61',7);t(1184,161,'中位数',18,'teal bold');dot(1310,154,'#b2521c',7);t(1326,161,'P95',18,'orange bold');
+ line(55,176,1385,176,'#9cb5bd',1.5);rect(45,240,1350,64,'#e9f6f3');
+ const xx=n=>685+(n-60)*6.45;
+ for(let x of [60,80,100,120,140,160]){
+   line(xx(x),178,xx(x),366,'#d0dedf',1,'4 4');t(xx(x),388,String(x),16,'muted','middle');
+ }
+ m.forEach((a,i)=>{
+    let y=208+i*64, hot=i===1?'teal bold':'bold';
+    t(56,y+8,methodNames[i],25,hot);t(351,y+8,fmt(a.ap,3),26,hot,'end');t(580,y+8,fmt(a.edge),25,hot,'end');
+    line(xx(a.p50),y,xx(a.p95),y,'#8eacb7',4);dot(xx(a.p50),y,'#006c61',8);dot(xx(a.p95),y,'#b2521c',8);
+    t(xx(a.p50)-14,y+7,fmt(a.p50),21,'teal bold','end');t(xx(a.p95)+14,y+7,fmt(a.p95),21,'orange bold');
+ });
+ line(55,404,1385,404,'#a7bec5');
+ t(55,445,'同一张图上，672 加细化和直接 864 谁更快？',24,'bold');
+ t(55,477,'纵轴为细化方案耗时减去直接 864 的耗时（毫秒）',18,'muted');
+ const X=x=>116+x*12.92,Y=y=>500+(60-y)*2.01;
+ for(let v of [60,40,20,0,-20,-40]){
+   line(X(0),Y(v),X(50),Y(v),v===0?'#72909b':'#d9e4e7',v===0?2:1);
+   t(97,Y(v)+6,v>0?'+'+v:String(v).replace('-','−'),16,'muted','end')
+ }
+ for(let x of [0,10,20,30,40,50])t(X(x),Y(-40)+24,x,16,'muted','middle');
+ t(446,750,'每张图进入细化器的候选数',17,'muted','middle');
+ t(127,Y(44),'细化更慢',16,'orange bold');t(752,Y(-31),'细化更快',16,'teal bold','end');
+ d.frames.forEach(f=>{
+    let col=f.delta<0?'#007969':'#b34c1c';
+    add('<circle data-frame="'+f.i+'" cx="'+X(f.c)+'" cy="'+Y(f.delta)+'" r="6" fill="'+col+'" opacity=".88" stroke="#fff" stroke-width="1.3"><title>图 '+f.i+'，'+f.c+' 个候选，时差 '+signed(f.delta)+' ms</title></circle>');
+ });
+ line(812,429,812,741,'#cbdcde');
+ t(857,447,'固定 672 推理，加入细化器',23,'bold');
+ t(857,493,'Mask AP '+signed(q.ap.delta,3)+' 点',29,'teal bold');
+ t(857,528,'中位耗时增加 '+fmt(q.p50,2)+' 毫秒（'+fmt(q.p50pct,1)+'%）',20,'muted');
+ line(857,552,1385,552);
+ t(857,593,'与直接 864 推理相比',23,'bold');
+ t(857,633,'中位数快 '+fmt(u.p50)+' ms，P95 慢 '+fmt(u.p95)+' ms',23,'bold');
+ t(857,674,'计时的 32 张图中，细化方案有 '+u.faster+' 张更快。',20,'muted');
+ t(857,707,'Mask AP 差值 '+signed(u.ap.delta,3)+'，95% 区间',20,'muted');
+ t(857,738,'['+num(u.ap.lo,3)+', '+signed(u.ap.hi,3)+']'+(u.ap.lo>0?'，本组细化得分更高。':'，无法判定谁稳定领先。'),20,'muted');
+ line(55,765,1385,765);
+ t(55,793,'精度用 240 张图，边界 AP 用其中 198 张。计时取前 32 张，各测 8 次。散点按同图中位数相减，分布仅供本机分析。',17,'muted');
+ el('chart').innerHTML=p.join('');
+ el('chart').querySelectorAll('[data-frame]').forEach(c=>c.addEventListener('click',()=>{showFrame(Number(c.dataset.frame));el('ex').scrollIntoView({block:'nearest'})}));
+ el('choose').innerHTML=d.frames.map(f=>'<option>'+f.i+'</option>').join('');
+ table('byframe',['图号','裁剪数','直接 672（ms）','672 加细化（ms）','直接 864（ms）','细化减去 864（ms）'],d.frames.map(f=>[f.i,f.c,...f.ms.map(x=>fmt(x)),signed(f.delta)]));
+ el('gm').innerHTML='细化器有 228,129 个参数，约为基础模型 30,685,725 个参数的 0.74%。它在每个入选候选上重复使用同一套参数。'+active+' 训练、672 推理时，240 张图共细化 '+d.total.toLocaleString('en-US')+' 个候选，平均每张 '+fmt(d.avg)+' 个，最多 '+d.peak+' 个。仅统计额外网络的卷积，平均约 <strong>'+fmt(d.mac)+' GMAC / 图</strong>。';
+ const stats=(a,n)=>signed(a.delta,n)+'　['+num(a.lo,n)+', '+num(a.hi,n)+']';
+ table('diffs',['参照','Mask AP 差值','相邻图边界 AP 差值','逐图配对时差中位数（ms）'],d.ci.map((x,i)=>[i===0?'直接 672':'直接 864',stats(x.ap,3),stats(x.edge,3),stats(x.paired,2)]));
+ el('meaning').innerHTML='<strong>固定 672 推理。</strong> 只加入细化，掩膜和边界分数提高，检测框 AP 保持 '+fmt(m[0].box)+'。中位耗时增加 '+fmt(q.p50pct,1)+'%，P95 增加 '+fmt(q.p95pct,1)+'%。';
+ el('together').innerHTML='<strong>允许直接提高推理尺寸。</strong> '+(is?'672 训练时，细化与直接 864 的 Mask AP 差值区间跨过零。细化的典型耗时较短，直接 864 的 P95 更低。还不能断定精度等效。':'384 训练时，672 加细化在这批图上比直接 864 的 Mask AP 高 1.178 点，中位耗时更短，但 P95 更高。换成 672 训练后，精度差的方向会变化。')+' 这些均为补充比较，不能推广为普遍结论。';
+ table('fewer',['候选数','张数','细化更快的张数','同图时差中位数（ms）'],d.bands.map((x,i)=>[['0 至 7','8 至 15','16 至 23','24 及以上'][i],x.n,x.faster,signed(x.delta)]));
+ showFrame(selected)
+}
+function showFrame(id){
+ selected=id;el('choose').value=id;let a=data[active].frames,f=a.find(x=>x.i===id);
+ el('ex').textContent='图 '+id+' 有 '+f.c+' 个候选进入细化器。直接 672 用 '+fmt(f.ms[0])+' ms，加细化用 '+fmt(f.ms[1])+' ms，直接 864 用 '+fmt(f.ms[2])+' ms。细化方案比直接 864 '+(f.delta<0?'快 ':'慢 ')+fmt(f.delta)+' ms。';
+ el('byframe').querySelectorAll('tbody tr').forEach(r=>r.classList.toggle('highlight',Number(r.cells[0].textContent)===id))
+}
+el('choose').onchange=()=>showFrame(Number(el('choose').value));
+el('few').onclick=()=>showFrame(9001);
+el('many').onclick=()=>showFrame(data[active].frames.reduce((x,y)=>x.c>y.c?x:y).i);
+el('t672').onclick=()=>{active='672';render()};
+el('t384').onclick=()=>{active='384';render()};
+render();
+</script></body></html>

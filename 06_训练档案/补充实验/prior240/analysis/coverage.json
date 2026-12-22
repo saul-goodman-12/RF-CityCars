@@ -1,0 +1,35 @@
+{
+  "train": {
+    "images": 600,
+    "cars": 5189,
+    "crops": 8728,
+    "matched": 3876,
+    "unmatched_crops": 4852,
+    "unmatched_targets": 1313,
+    "portion_of_crops": 0.4440879926672777,
+    "portion_of_targets": 0.7469647330892272
+  },
+  "dev": {
+    "images": 100,
+    "cars": 871,
+    "crops": 1422,
+    "matched": 636,
+    "unmatched_crops": 786,
+    "unmatched_targets": 235,
+    "portion_of_crops": 0.4472573839662447,
+    "portion_of_targets": 0.730195177956372
+  },
+  "new240": {
+    "images": 240,
+    "cars": 2265,
+    "crops": 3826,
+    "matched": 1747,
+    "unmatched_crops": 2079,
+    "unmatched_targets": 518,
+    "portion_of_crops": 0.4566126502875065,
+    "portion_of_targets": 0.7713024282560706
+  },
+  "script": "ed1c4cd9d251f0669932c440d162c59937eeb204ed5cffe54d924b49048c87d4",
+  "table_sha": "5749639bd06e0c70b5dcca4c4b9a13e219256265da2352f35436d0196b449b7c",
+  "scope": "Diagnostic only. Actual train/dev caches and a count-only replay of the train pairing rule on the frozen B384 predictions, after all ablation outputs were fixed. Mask IoU >=0.30 and one-to-one. Unpaired can include duplicates, poor masks, ignored groups, or background. Not a false positive count. Not used to filter images or predictions."
+}

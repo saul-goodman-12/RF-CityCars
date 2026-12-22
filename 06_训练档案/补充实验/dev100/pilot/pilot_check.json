@@ -1,0 +1,8 @@
+{
+  "left": "D_pilot",
+  "right": "E_pilot",
+  "epochs": 3,
+  "matched": true,
+  "seed": 42,
+  "steps": 450
+}

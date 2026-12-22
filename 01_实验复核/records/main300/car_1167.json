@@ -1,0 +1,113 @@
+{
+  "image_id": 1167,
+  "proposal_index": 8,
+  "annotation": 2560,
+  "crop": [
+    1373,
+    359,
+    1490,
+    535
+  ],
+  "width": 117,
+  "height": 176,
+  "ground_truth_pixels": 7745,
+  "B": {
+    "area": 6639,
+    "tp": 6351,
+    "fp": 288,
+    "fn": 1394,
+    "iou": 0.7906137184115524
+  },
+  "RGB42": {
+    "area": 7556,
+    "tp": 7277,
+    "fp": 279,
+    "fn": 468,
+    "iou": 0.9069042871385843
+  },
+  "examples": [
+    {
+      "x": 1475,
+      "y": 385,
+      "s": -1.2246443033218384,
+      "correction": 1.972433090209961,
+      "out": 0.7477887868881226,
+      "before": 0,
+      "after": 1,
+      "truth": 1,
+      "nearest_u": 112,
+      "nearest_v": 19,
+      "RGB": [
+        155,
+        176,
+        173
+      ],
+      "local_RGB_mean": [
+        157.57142857142858,
+        178.77551020408163,
+        175.81632653061226
+      ],
+      "color_detail": [
+        -2.5714285714285836,
+        -2.775510204081627,
+        -2.8163265306122582
+      ]
+    },
+    {
+      "x": 1439,
+      "y": 501,
+      "s": 1.1497912406921387,
+      "correction": -3.466367483139038,
+      "out": -2.3165762424468994,
+      "before": 1,
+      "after": 0,
+      "truth": 0,
+      "nearest_u": 72,
+      "nearest_v": 103,
+      "RGB": [
+        16,
+        22,
+        23
+      ],
+      "local_RGB_mean": [
+        23.3265306122449,
+        29.142857142857142,
+        27.918367346938776
+      ],
+      "color_detail": [
+        -7.326530612244898,
+        -7.142857142857142,
+        -4.918367346938776
+      ]
+    },
+    {
+      "x": 1466,
+      "y": 407,
+      "s": -1.3780473470687866,
+      "correction": 3.825563430786133,
+      "out": 2.4475159645080566,
+      "before": 0,
+      "after": 1,
+      "truth": 0,
+      "nearest_u": 102,
+      "nearest_v": 35,
+      "RGB": [
+        41,
+        52,
+        48
+      ],
+      "local_RGB_mean": [
+        43.816326530612244,
+        58.51020408163265,
+        56.244897959183675
+      ],
+      "color_detail": [
+        -2.816326530612244,
+        -6.510204081632651,
+        -8.244897959183675
+      ]
+    }
+  ],
+  "model_sha": "c3b9abff246ebb11921926dc8afc07d7905bbaaf11b5f850fdc9169e1a4f5d77",
+  "scope": "Real image coordinates, x then y, zero-based. Examples chosen for pedagogy. RGB and mean values use a nearest grid location for illustration. Native scores are bilinear resamples."
+}

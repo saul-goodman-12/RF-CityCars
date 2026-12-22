@@ -1,0 +1,18 @@
+{
+  "plan": "325986822e41d0de85556104b9a6bca139524f12df563d31294eae5d4c9f4d80",
+  "score_source": "c8704a79f6a7ebad01c294b5a61c9e2a25299b5deada963e07ac772ec46313be",
+  "n": 160,
+  "adjacent": 130,
+  "total_cars": 1469,
+  "n_pairs": 1703,
+  "empty": 8,
+  "crowd": 60,
+  "counts": {
+    "B384": 0,
+    "RGB384": 2582,
+    "Top3": 436,
+    "B480": 0,
+    "B672": 0,
+    "RGB672": 2539
+  }
+}

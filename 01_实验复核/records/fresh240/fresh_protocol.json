@@ -1,0 +1,29 @@
+{
+  "primary": "New 240 distinct sequence sample below. Difference in all-image car mask AP points at 672 inference, train672 best minus train384 best. Identical postprocessing. Image-paired nonparametric bootstrap 1000 draws seed 1218, percentile interval. One fit per training size. Report either sign. Do not tune on this sample.",
+  "new_cities": {
+    "aachen": 23,
+    "stuttgart": 26,
+    "zurich": 22,
+    "weimar": 17,
+    "erfurt": 15,
+    "ulm": 7,
+    "bremen": 34,
+    "dusseldorf": 32,
+    "tubingen": 16,
+    "cologne": 17,
+    "jena": 15,
+    "darmstadt": 16
+  },
+  "overlap": {
+    "previous_files": 1615,
+    "files": 240,
+    "same_name": 0,
+    "same_city_sequence": 0,
+    "same_crc_and_length": 0,
+    "in_train_cities": 240
+  },
+  "timing": "Secondary descriptive timing. First 32 new images in the fixed list. B=1. Per frame use eight runs per method, Latin rotations over eight methods. Warm up each method 3 times first. Decoded RGB to full-size device masks with CUDA sync, including preprocessing and optional refinement, excluding disk, model load, COCO serialization, and evaluation. Both backbones and refiner resident. Timings do not select a model.",
+  "n": 240,
+  "idle": 6,
+  "cars": 2214
+}

@@ -1,0 +1,75 @@
+[
+  {
+    "method": "B",
+    "predictions": 27170,
+    "box_score_order_identical": true,
+    "mask": 34.00097842637914,
+    "sensitivity136": 35.66356262002063,
+    "boundary": 6.110112117803757,
+    "box": 45.707886940631006
+  },
+  {
+    "method": "Shape42",
+    "predictions": 27170,
+    "box_score_order_identical": true,
+    "mask": 34.892722971226256,
+    "boundary": 8.419164776873828
+  },
+  {
+    "method": "RGB42",
+    "predictions": 27170,
+    "box_score_order_identical": true,
+    "mask": 41.32672204448997,
+    "sensitivity136": 43.17054306410803,
+    "boundary": 17.18109747574947
+  },
+  {
+    "method": "Rival42",
+    "predictions": 27170,
+    "box_score_order_identical": true,
+    "mask": 41.194421395201445,
+    "boundary": 16.768137217520845
+  },
+  {
+    "method": "Shape73",
+    "predictions": 27170,
+    "box_score_order_identical": true,
+    "mask": 34.82679602654459,
+    "boundary": 8.414797553557305
+  },
+  {
+    "method": "RGB73",
+    "predictions": 27170,
+    "box_score_order_identical": true,
+    "mask": 39.802241034678715,
+    "boundary": 14.951628796760769
+  },
+  {
+    "method": "Rival73",
+    "predictions": 27170,
+    "box_score_order_identical": true,
+    "mask": 40.23804353270149,
+    "boundary": 15.924781937907445
+  },
+  {
+    "method": "Shape101",
+    "predictions": 27170,
+    "box_score_order_identical": true,
+    "mask": 35.10430025067694,
+    "boundary": 8.583648134943251
+  },
+  {
+    "method": "RGB101",
+    "predictions": 27170,
+    "box_score_order_identical": true,
+    "mask": 41.111531682204784,
+    "boundary": 16.980677545066474
+  },
+  {
+    "method": "Rival101",
+    "predictions": 27170,
+    "box_score_order_identical": true,
+    "mask": 40.263105951353864,
+    "boundary": 15.771970342246771
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "comparison": {
+    "left": "car_Guard",
+    "right": "car_A",
+    "kind": "mask",
+    "scope": "all",
+    "frames": 240,
+    "positives": 2265,
+    "AP_left": 44.2694982580959,
+    "AP_right": 34.61498248486472,
+    "difference": 9.654515773231182,
+    "lo": 8.984086298246215,
+    "hi": 10.289260871961226,
+    "draws": 1000
+  },
+  "audit": {
+    "plan": "0a9f18691c30778bffdb76a46941f0a19ee84cd6c785db3f9c17cf4e8c9e834b",
+    "proof": {
+      "plan": "0a9f18691c30778bffdb76a46941f0a19ee84cd6c785db3f9c17cf4e8c9e834b",
+      "base": "a20556295165f14193a5f4b4c539ad8b3917fa89a2cff3071a3df5c4f45b1ff4",
+      "source": "dd407fad12ed27cfc629c36d94051941dcb32ef96abf04d1f5d7a2c68c2a10f0",
+      "guard": "132370244743fa9948c4e37ed990d0cfdbdd3247fafd6e76c062ce6e9f41ce7e"
+    },
+    "totals": {
+      "candidates": 24000,
+      "noncar": 14883,
+      "noncar_changed": 0,
+      "car": 9117,
+      "car_processed": 3037,
+      "car_changed": 3037,
+      "car_diff_from_joint": 158
+    },
+    "frames": 240,
+    "frozen_detector": {
+      "weights_sha256": "6de3da31b2572cac214a1c76cce4a92a13966d56390ac2b3a3de9a8dc2b2bca3",
+      "model_sha256": "30465324138628497cf42140da9eb1f7a95ac147072892d5d7e5da361f5a9954",
+      "car_label": 3
+    },
+    "table_sha": "59dec48fcec0c82cbd2abea1947a266b0aab64872ef01cda623eb3ebc099b865",
+    "all_labels_scores_boxes_equal": true,
+    "condition": "Scope: raw independent candidate masks of the unmodified A model with COCO label 3. Any subsequent cross-class filtering is outside this guarantee."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "split": "confirm",
+  "frames": 300,
+  "adjacent": 256,
+  "gt_strips": 291,
+  "primary": "RGB42-B",
+  "results_sha256": "f68c92a44da94773bda15d17a07cc32df8ddb9861a480a701a25a6876ed1c3ba",
+  "by_city": {
+    "B": {
+      "munster": {
+        "full_images": 105,
+        "adjacent_images": 90,
+        "mask": 0.3385503029357749,
+        "adjacent_boundary": 0.06620326418952467
+      },
+      "frankfurt": {
+        "full_images": 164,
+        "adjacent_images": 146,
+        "mask": 0.3268792187041193,
+        "adjacent_boundary": 0.05394982784430843
+      },
+      "lindau": {
+        "full_images": 31,
+        "adjacent_images": 20,
+        "mask": 0.47628288695869686,
+        "adjacent_boundary": 0.11417397920464746
+      }
+    },
+    "RGB42": {
+      "munster": {
+        "full_images": 105,
+        "adjacent_images": 90,
+        "mask": 0.4172749625891472,
+        "adjacent_boundary": 0.18600431614634924
+      },
+      "frankfurt": {
+        "full_images": 164,
+        "adjacent_images": 146,
+        "mask": 0.39921443787288047,
+        "adjacent_boundary": 0.16000576881469766
+      },
+      "lindau": {
+        "full_images": 31,
+        "adjacent_images": 20,
+        "mask": 0.5307136589034671,
+        "adjacent_boundary": 0.21289777704595816
+      }
+    }
+  },
+  "mask_reference": {
+    "B": {
+      "COCOeval": [
+        0.3400097842637914,
+        0.5546234722068469,
+        0.34515938523003076,
+        0.021793300051899313,
+        0.3370484192258452,
+        0.812909717229364
+      ],
+      "strip_checks": 300,
+      "detections": 27170
+    },
+    "RGB42": {
+      "COCOeval": [
+        0.41326722044489966,
+        0.6069085139641613,
+        0.43750145039876415,
+        0.04920882415046727,
+        0.4542433324012118,
+        0.8585852494073346
+      ],
+      "strip_checks": 300,
+      "detections": 27170
+    }
+  },
+  "fixed_detection_sha256": "6a37673b41a72c28e607790cd331816effce07da590cf3174a3e01802304d98b",
+  "arms_checked": 10,
+  "criterion_met": true,
+  "lock": "df292a969d31802a104f75fd0942bf09cd35e581e3a1af3eb9b7be3b0bc6b890"
+}

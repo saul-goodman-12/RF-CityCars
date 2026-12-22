@@ -1,0 +1,23 @@
+{
+  "script": "fc9ef1b61f90a369d1d9e68ec13f86e9ebc23c34d0cab9c9513c1d54e3163199",
+  "protocol": "a4716151c1eb0997478f2bec99c9ab9d7fb824dbf85af00438c439de34aef2a2",
+  "result": {
+    "T384": {
+      "predictions": 22078,
+      "ap": 48.44250096422031,
+      "archived": 48.44250096422031,
+      "difference": 0.0,
+      "weight": "838a12b76144cc17539d8df34c33804a6426a0c830b2384bb1999a24d6cf8675"
+    },
+    "T672": {
+      "predictions": 22107,
+      "ap": 49.95653437093742,
+      "archived": 49.95653437093742,
+      "difference": 0.0,
+      "weight": "66e76481c8a63f2b66a1522ab6695793e3657e9a430a36940df72d451bb6e6d4"
+    }
+  },
+  "delta": 1.514033406717111,
+  "n": 240,
+  "method": "Native input 672 constructor. Two saved states, original RGB, direct pycocotools full-mask RLE and COCOeval, no earlier inference cache or refiner."
+}

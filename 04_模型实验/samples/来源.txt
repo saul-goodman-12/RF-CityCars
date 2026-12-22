@@ -1,0 +1,8 @@
+KITTI 000008 · 仅用于非商业课程演示，未经改动，仅重命名。
+© KITTI Vision Benchmark Suite, Andreas Geiger, Philip Lenz & Raquel Urtasun.
+A. Geiger, P. Lenz and R. Urtasun, Are we ready for Autonomous Driving? The KITTI Vision Benchmark Suite, CVPR 2012.
+https://www.cvlibs.net/datasets/kitti/
+原图来源 https://github.com/open-mmlab/mmdetection3d/blob/main/demo/data/kitti/000008.png
+图像许可 CC BY-NC-SA 3.0 ｜ https://creativecommons.org/licenses/by-nc-sa/3.0/
+如转发此图或其预测叠加图，请保留署名、来源、许可与修改说明，衍生图片按相同许可分享。许可针对本示例图。
+本图无配套的课设实例标注，不参与 Cityscapes 的任何成绩或统计。

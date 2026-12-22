@@ -1,0 +1,105 @@
+{
+  "pair": {
+    "n": 844,
+    "images": 173,
+    "mean_pct": {
+      "B": 20.076910085271667,
+      "RGB42": 15.377718288285841,
+      "reduction": 4.699191796985834
+    },
+    "intervals": {
+      "B": {
+        "points": 20.076910085271667,
+        "interval": [
+          19.32868835462228,
+          20.877887070447784
+        ]
+      },
+      "RGB42": {
+        "points": 15.377718288285841,
+        "interval": [
+          14.622603441969037,
+          16.152105000023983
+        ]
+      },
+      "reduction": {
+        "points": 4.699191796985834,
+        "interval": [
+          4.243009068598608,
+          5.175211000683481
+        ]
+      }
+    },
+    "total_pairs": 2687,
+    "improved": 626,
+    "ties": 70,
+    "worse": 148
+  },
+  "within_car": {
+    "n": 1148,
+    "images": 197,
+    "mean_pct": {
+      "B_near": 24.753689863423393,
+      "B_other": 21.275870330624727,
+      "RGB42_near": 18.940891117637275,
+      "RGB42_other": 14.720808252415216,
+      "near_gain": 5.812798745786143,
+      "other_gain": 6.555062078209496,
+      "excess": -0.7422633324233473
+    },
+    "intervals": {
+      "B_near": {
+        "points": 24.753689863423393,
+        "interval": [
+          24.040584569834866,
+          25.489686708986074
+        ]
+      },
+      "B_other": {
+        "points": 21.275870330624727,
+        "interval": [
+          20.58037005770936,
+          21.978585077706153
+        ]
+      },
+      "RGB42_near": {
+        "points": 18.940891117637275,
+        "interval": [
+          18.18701043856685,
+          19.69514582581217
+        ]
+      },
+      "RGB42_other": {
+        "points": 14.720808252415216,
+        "interval": [
+          14.041561779185185,
+          15.498367234913232
+        ]
+      },
+      "near_gain": {
+        "points": 5.812798745786143,
+        "interval": [
+          5.37063711576378,
+          6.255182617133454
+        ]
+      },
+      "other_gain": {
+        "points": 6.555062078209496,
+        "interval": [
+          6.097579946332422,
+          7.0221864349422285
+        ]
+      },
+      "excess": {
+        "points": -0.7422633324233473,
+        "interval": [
+          -1.3328562619764655,
+          -0.15450446717023494
+        ]
+      }
+    }
+  },
+  "script_sha": "66e13361cbb82c0dd5f24d510289c844647aa8b46390a0a6db3c3d7693c0a867",
+  "frames": 240,
+  "scope": "Post-hoc on old300 and repeated on new240. At 384. Box >=.5 and score >=.4, 1:1. Pair uses both cars in the union of facing zones. Within-car compares the two disjoint portions of one GT border, considering all independent neighboring GTs regardless of detection. Eligibility requires one matched car and both portions nonempty. Positive differences mean fewer errors. Equal weight per pair or car. Resample all frames together 1000 times."
+}

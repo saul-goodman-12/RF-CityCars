@@ -1,0 +1,191 @@
+{
+  "scope": "Post-hoc diagnostics on the same 300 frames. Lower error is better. No model selection.",
+  "sources": {
+    "results": "f68c92a44da94773bda15d17a07cc32df8ddb9861a480a701a25a6876ed1c3ba",
+    "pairs": "4a5ebfd31908f3fa4a20d9e4c51b9e1f14b8d380758fe52988a3b6445d197864",
+    "predictions": [
+      "12b4cc18cc74e82cb2c19736a52dcfeb3ae3d941c9ef01e0ad1b6dbaeb013079",
+      "a150010c12e13612b848bb7989b80d06196768d9f1bcc7dfedac0e412a13510a"
+    ]
+  },
+  "metric": "Mean binary error across both cars on their facing zone at 384. A label is one car at one pixel.",
+  "groups": {
+    "common": "Both arms match both masks at 0.40 score and 0.50 mask IoU.",
+    "same_indices": "Common, additionally requiring identical candidate indices per GT car.",
+    "B_mask_anchor": "Both masks matched in B. Apply the same prediction indices to RGB42, even after a failure.",
+    "box_at": "Both cars assigned by score threshold and box IoU >= 0.50. Keep identical indices across arms. No mask-based screening."
+  },
+  "averaging": "Pair equal. Image equal averages the pair means within each qualifying image first. Pixel equal pools all label counts, counting a repeated car once per qualifying pair.",
+  "limits": "All groups are conditional on the listed matches. Neither a new held-out set nor a result over every pair.",
+  "totals": {
+    "n": 3361,
+    "B_both": 724,
+    "RGB42_both": 793,
+    "rematched": 3,
+    "candidates": 27170
+  },
+  "checks": {
+    "box_at_0.20": {
+      "pairs": 1780,
+      "images": 230,
+      "improved": 1233,
+      "tied": 221,
+      "worse": 326,
+      "pair_equal": {
+        "B_pct": 19.90731505853056,
+        "RGB42_pct": 16.09765083690143,
+        "delta_pp": -3.8096642216291303
+      },
+      "image_equal": {
+        "B_pct": 19.454025145509856,
+        "RGB42_pct": 15.297543252905957,
+        "delta_pp": -4.1564818926038996
+      },
+      "pixel_equal": {
+        "B_pct": 22.949373750997147,
+        "RGB42_pct": 18.517109797116703,
+        "delta_pp": -4.432263953880441
+      }
+    },
+    "box_at_0.40": {
+      "pairs": 850,
+      "images": 203,
+      "improved": 638,
+      "tied": 79,
+      "worse": 133,
+      "pair_equal": {
+        "B_pct": 19.156593277624935,
+        "RGB42_pct": 14.234246837591405,
+        "delta_pp": -4.922346440033529
+      },
+      "image_equal": {
+        "B_pct": 18.778188047398366,
+        "RGB42_pct": 14.092791025858793,
+        "delta_pp": -4.6853970215395755
+      },
+      "pixel_equal": {
+        "B_pct": 21.525765267977302,
+        "RGB42_pct": 16.60554966142366,
+        "delta_pp": -4.9202156065536435
+      }
+    },
+    "B_mask_anchor": {
+      "pairs": 724,
+      "images": 197,
+      "improved": 553,
+      "tied": 64,
+      "worse": 107,
+      "pair_equal": {
+        "B_pct": 18.431349948746483,
+        "RGB42_pct": 13.50159767438083,
+        "delta_pp": -4.929752274365653
+      },
+      "image_equal": {
+        "B_pct": 18.365542389629148,
+        "RGB42_pct": 13.614084129471134,
+        "delta_pp": -4.751458260158015
+      },
+      "pixel_equal": {
+        "B_pct": 20.74236329602931,
+        "RGB42_pct": 16.04205663307977,
+        "delta_pp": -4.700306662949541
+      }
+    },
+    "common": {
+      "pairs": 719,
+      "images": 197,
+      "improved": 550,
+      "tied": 64,
+      "worse": 105,
+      "pair_equal": {
+        "B_pct": 18.38002016220912,
+        "RGB42_pct": 13.442899851321963,
+        "delta_pp": -4.937120310887158
+      },
+      "image_equal": {
+        "B_pct": 18.31757324860513,
+        "RGB42_pct": 13.582277847998963,
+        "delta_pp": -4.735295400606166
+      },
+      "pixel_equal": {
+        "B_pct": 20.687056559907003,
+        "RGB42_pct": 15.974265442738606,
+        "delta_pp": -4.712791117168397
+      }
+    },
+    "same_indices": {
+      "pairs": 716,
+      "images": 197,
+      "improved": 547,
+      "tied": 64,
+      "worse": 105,
+      "pair_equal": {
+        "B_pct": 18.395092648627898,
+        "RGB42_pct": 13.473320623756596,
+        "delta_pp": -4.921772024871301
+      },
+      "image_equal": {
+        "B_pct": 18.326779777000578,
+        "RGB42_pct": 13.607966642825318,
+        "delta_pp": -4.718813134175262
+      },
+      "pixel_equal": {
+        "B_pct": 20.7016330698658,
+        "RGB42_pct": 15.99942106828982,
+        "delta_pp": -4.702212001575978
+      }
+    },
+    "box_at_0.60": {
+      "pairs": 465,
+      "images": 166,
+      "improved": 358,
+      "tied": 29,
+      "worse": 78,
+      "pair_equal": {
+        "B_pct": 18.423718050117536,
+        "RGB42_pct": 13.905171270175936,
+        "delta_pp": -4.518546779941598
+      },
+      "image_equal": {
+        "B_pct": 18.299321163488315,
+        "RGB42_pct": 14.04374827215663,
+        "delta_pp": -4.255572891331683
+      },
+      "pixel_equal": {
+        "B_pct": 20.08309638740109,
+        "RGB42_pct": 15.882540942052945,
+        "delta_pp": -4.200555445348145
+      }
+    }
+  },
+  "examples": [
+    {
+      "image": 1167,
+      "gt": [
+        2557,
+        2564
+      ],
+      "pred": [
+        11,
+        1
+      ],
+      "zone_pixels": 23,
+      "B_pct": 6.521739130434782,
+      "RGB42_pct": 8.695652173913043
+    },
+    {
+      "image": 1167,
+      "gt": [
+        2560,
+        2561
+      ],
+      "pred": [
+        8,
+        3
+      ],
+      "zone_pixels": 244,
+      "B_pct": 34.01639344262295,
+      "RGB42_pct": 12.704918032786885
+    }
+  ]
+}

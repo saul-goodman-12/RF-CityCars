@@ -1,0 +1,60 @@
+{
+  "frames": 100,
+  "car_candidates": 9143,
+  "refined": 1422,
+  "exact_matches": true,
+  "prediction_sha256": {
+    "B": "5bd331bbb24bece4a009730f293f855ba8c43bc776d1a2ac624eb933e45dd7e5",
+    "RGB42": "83cd51fe27ba4429bf3683902161e90c1853dc0fdf2a3f9b1986d475b545fed4"
+  },
+  "tag": "RGB42",
+  "lock": "df292a969d31802a104f75fd0942bf09cd35e581e3a1af3eb9b7be3b0bc6b890",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "timings": {
+    "B": {
+      "n": 150,
+      "median_ms": 46.887249998690095,
+      "mean_ms": 46.95151733418849,
+      "p95_ms": 52.721489995747106,
+      "reps": 3,
+      "rep_medians_ms": [
+        46.77205000189133,
+        47.00135000166483,
+        46.96770000009565
+      ],
+      "peak_allocated_MiB": 586.72314453125
+    },
+    "RGB_reference": {
+      "n": 150,
+      "median_ms": 92.66010000283131,
+      "mean_ms": 96.61284400024063,
+      "p95_ms": 154.43086999148352,
+      "reps": 3,
+      "rep_medians_ms": [
+        90.87494999403134,
+        92.66199999547098,
+        93.68910000193864
+      ],
+      "peak_allocated_MiB": 638.083984375
+    },
+    "RGB_compact": {
+      "n": 150,
+      "median_ms": 75.37754999793833,
+      "mean_ms": 76.86032333256055,
+      "p95_ms": 102.58285000381875,
+      "reps": 3,
+      "rep_medians_ms": [
+        74.43469999998342,
+        76.80274999438552,
+        75.0717499977327
+      ],
+      "peak_allocated_MiB": 638.08349609375
+    }
+  },
+  "times_sha256": "bc16491e1be26670d61171d2eb86414424ab3da98847dc3dc13b3f0de58b9248",
+  "code": {
+    "speed.py": "51cbf1284977e54ccc1b69678965560695328e600a46ea9313dcde1a81ca6c61",
+    "fast.py": "d55696fe8364c9c411d0dfe023cd7e7d8a6d9b3ef05d40d7748a094e8d5959f4"
+  },
+  "scope": "50 decoded validation frames x 3 repetitions, synchronized batch-1 inference to GPU native masks. Balanced method order. Identical image IDs and selected crop counts. No disk I/O, visualization or metric serialization in timed regions."
+}

@@ -1,0 +1,35 @@
+{
+  "parameters": 228129,
+  "conv_layers": 15,
+  "conv_macs_per_crop": 521666560,
+  "per_method": {
+    "RGB384": {
+      "crops": 3826,
+      "mean": 15.941666666666666,
+      "max": 56,
+      "mean_gmacs": 8.316234410666667
+    },
+    "Gate384": {
+      "crops": 1468,
+      "mean": 6.116666666666666,
+      "max": 17,
+      "mean_gmacs": 3.1908604586666667
+    },
+    "RGB672": {
+      "crops": 3674,
+      "mean": 15.308333333333334,
+      "max": 45,
+      "mean_gmacs": 7.985845589333333
+    },
+    "Gate672": {
+      "crops": 1735,
+      "mean": 7.229166666666667,
+      "max": 20,
+      "mean_gmacs": 3.7712145066666665
+    }
+  },
+  "table_sha": "569e5a0a39ee5dd2a376b047633e12c79861e67276e835afa343ea665ab98804",
+  "code": "911fe16feae4ced19e63277c0791aa52a9d8583435a790e3dcd81faeb8d4229a",
+  "source": "d3ffed4aeba4924c8675cc92977defaad8bf0af3e9c640832da5fd5ba71732d9",
+  "scope": "One dense 9 x 128 x 128 forward pass of Refinement, 1 MAC = multiply and accumulate. Includes zero channels and padded locations. Excludes detector, biases, GroupNorm, SiLU, resizing, masking, memory transfer and kernel optimizations. The zero initialized last layer has the same shapes as the trained network."
+}

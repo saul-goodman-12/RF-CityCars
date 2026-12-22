@@ -1,0 +1,61 @@
+{
+  "n_selected": 2,
+  "available": 789,
+  "examples": [
+    {
+      "image": 1118,
+      "ann": 2139,
+      "index": 0,
+      "score": 0.87890625,
+      "width": 162,
+      "height": 67,
+      "x": 1135,
+      "y": 410,
+      "before": {
+        "tp": 5849,
+        "fn": 511,
+        "fp": 1380,
+        "iou": 0.7556847545219638
+      },
+      "after": {
+        "tp": 5876,
+        "fn": 484,
+        "fp": 643,
+        "iou": 0.8390689704412395
+      },
+      "change": 0.0833842159192757,
+      "corrected": 1133,
+      "harmed": 369,
+      "rank": 635,
+      "pool": 706
+    },
+    {
+      "image": 914,
+      "ann": 192,
+      "index": 6,
+      "score": 0.5625,
+      "width": 199,
+      "height": 160,
+      "x": 0,
+      "y": 440,
+      "before": {
+        "tp": 9122,
+        "fn": 3210,
+        "fp": 749,
+        "iou": 0.6973472976072166
+      },
+      "after": {
+        "tp": 8279,
+        "fn": 4053,
+        "fp": 292,
+        "iou": 0.6558143219264893
+      },
+      "change": -0.041532975680727335,
+      "corrected": 608,
+      "harmed": 994,
+      "rank": 75,
+      "pool": 83
+    }
+  ],
+  "selection": "From the fixed 1468, GT area >=4096, initial mask IoU >=.5, GT width/height in [.7,2.5]. Within each sign pick the nearest 90th percentile by absolute change, ties by GT id. Displayed examples are not averages."
+}

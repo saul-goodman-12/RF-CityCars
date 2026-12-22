@@ -1,0 +1,127 @@
+{
+  "edge": {
+    "n": 175,
+    "images": 124,
+    "mean_pct": {
+      "base": 88.07655207428753,
+      "final": 90.24663651722628,
+      "gain": 2.1700844429386636,
+      "decline": 14.857142857142858
+    },
+    "intervals": {
+      "base": {
+        "points": 88.07655207428753,
+        "interval": [
+          86.21275484372642,
+          89.63174847203679
+        ]
+      },
+      "final": {
+        "points": 90.24663651722628,
+        "interval": [
+          88.55192865955482,
+          91.63087963002451
+        ]
+      },
+      "gain": {
+        "points": 2.1700844429386636,
+        "interval": [
+          1.7589166670217151,
+          2.6783937974543712
+        ]
+      },
+      "decline": {
+        "points": 14.857142857142858,
+        "interval": [
+          9.81565018645495,
+          20.21857923497268
+        ]
+      }
+    },
+    "worse": 26
+  },
+  "inside": {
+    "n": 1172,
+    "images": 223,
+    "mean_pct": {
+      "base": 76.2934443646042,
+      "final": 81.76915944885661,
+      "gain": 5.475715084252288,
+      "decline": 14.249146757679181
+    },
+    "intervals": {
+      "base": {
+        "points": 76.2934443646042,
+        "interval": [
+          75.14597125896482,
+          77.42172769826831
+        ]
+      },
+      "final": {
+        "points": 81.76915944885661,
+        "interval": [
+          80.57265713281062,
+          82.96106780843247
+        ]
+      },
+      "gain": {
+        "points": 5.475715084252288,
+        "interval": [
+          5.084310683934043,
+          5.867582676174607
+        ]
+      },
+      "decline": {
+        "points": 14.249146757679181,
+        "interval": [
+          12.06157064202042,
+          16.43409283676459
+        ]
+      }
+    },
+    "worse": 167
+  },
+  "all": {
+    "n": 1347,
+    "images": 224,
+    "mean_pct": {
+      "base": 77.82428612347174,
+      "final": 82.87053917191871,
+      "gain": 5.046253048446881,
+      "decline": 14.32813659985152
+    },
+    "intervals": {
+      "base": {
+        "points": 77.82428612347174,
+        "interval": [
+          76.7672017757801,
+          78.87160976476106
+        ]
+      },
+      "final": {
+        "points": 82.87053917191871,
+        "interval": [
+          81.80180796002067,
+          83.96034605095467
+        ]
+      },
+      "gain": {
+        "points": 5.046253048446881,
+        "interval": [
+          4.702757359912507,
+          5.406280510487574
+        ]
+      },
+      "decline": {
+        "points": 14.32813659985152,
+        "interval": [
+          12.230187985834243,
+          16.488924886568462
+        ]
+      }
+    },
+    "worse": 193,
+    "touching_zero": 0
+  },
+  "note": "Exploratory after selecting an illustration. Exact border contact gave an empty group on old300 (minimum annotation margin 5). Use the existing boundary width 11px to group by native GT bbox proximity to an image edge. Not inferred physical truncation or cause. Score >=.40 and box IoU >=.50 one-to-one, equally weighted masks."
+}

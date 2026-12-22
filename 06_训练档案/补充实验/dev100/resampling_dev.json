@@ -1,0 +1,20 @@
+{
+  "384": {
+    "cars": 871,
+    "vanished": 6,
+    "mask_median": 0.9773716275021758,
+    "strip_median": 0.9646569646569647,
+    "mask_matches": 860,
+    "boundary_matches": 860,
+    "mask_pass_boundary_fail": 0
+  },
+  "96": {
+    "cars": 871,
+    "vanished": 105,
+    "mask_median": 0.823045267489712,
+    "strip_median": 0.711512537071987,
+    "mask_matches": 620,
+    "boundary_matches": 619,
+    "mask_pass_boundary_fail": 1
+  }
+}

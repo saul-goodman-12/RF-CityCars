@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline'; base-uri 'none'">
+<title>街景车辆检测与实例分割 · 实验结果与离线演示</title>
+<style>
+:root{--paper:#f8f9f6;--ink:#122d34;--quiet:#47606a;--teal:#006b63;--orange:#994305;--rule:#c7d3cf}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.63 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap{width:min(1140px,calc(100% - 64px));margin:auto}
+header{background:#102f37;color:white;padding:28px 0 42px}
+nav,.flex{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav{font-weight:600;font-size:14px;gap:13px;justify-content:flex-start}
+nav span{letter-spacing:1.6px;margin-right:auto;color:#8dddd0}
+nav a{color:#fff;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4.1vw,51px);line-height:1.25;letter-spacing:-.02em;margin:47px 0 12px}
+h2{font-size:clamp(23px,3vw,31px);line-height:1.38;font-weight:700;margin-bottom:12px}
+h3{font-size:19px;margin:20px 0 5px}
+.intro{font-size:clamp(16px,2.2vw,22px);max-width:955px;color:#effdfc}
+#major{color:#92e3cc;font-weight:700}
+section{padding:42px 0;border-bottom:1px solid var(--rule)}
+section p{max-width:990px}section p+p{margin-top:10px}
+.minor,small,figcaption{color:var(--quiet);font-size:15px}
+.number{color:var(--teal);font-size:14px;font-weight:700;letter-spacing:.1em;margin-bottom:4px}
+.accent{font-weight:bold;color:var(--teal)}
+button{font-weight:600;line-height:1.4;font-family:inherit;font-size:15px;padding:8px 15px;background:transparent;color:var(--teal);border:1px solid var(--teal);border-radius:3px;cursor:pointer}
+button[aria-pressed=true],button:hover{background:var(--teal);color:white}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f0bc32;outline-offset:3px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0}
+.tableWrap{overflow:auto;margin:16px 0 10px}
+table{border-collapse:collapse;font-size:16px;width:100%;white-space:nowrap;text-align:right}
+th,td{padding:12px 15px;border-bottom:1px solid #d3deda}
+th{border-top:2px solid var(--ink);background:#edf3f0;color:#274650;font-size:15px}
+th:first-child,td:first-child{text-align:left;padding-left:10px}
+tr.d{background:#e1f3eb;font-weight:650}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:20px 0}
+figure{margin:0}figure img{display:block;width:100%;height:auto}
+figcaption{margin:6px 0 0}figcaption strong{color:var(--ink)}
+.live{position:relative;margin:10px 0 12px;min-width:0}
+.live svg{width:100%;height:auto;display:block;overflow:visible}
+#train_readout{min-height:30px;font-size:16px;font-weight:600}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-weight:600}
+#handle{display:block;width:100%;accent-color:var(--teal);margin:18px 0 0;cursor:ew-resize}
+.compare{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(260px,1fr);gap:30px;margin-top:20px;align-items:center}
+.stage{position:relative;overflow:hidden;background:#0e3338;line-height:0}
+.stage img{width:100%;display:block}
+#after{position:absolute;left:0;top:0;height:100%;clip-path:inset(0 0 0 50%)}
+#line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:white;box-shadow:0 0 3px #1118}
+#left,#right{position:absolute;top:8px;background:#041922cf;padding:4px 12px;line-height:1.45;color:white;font-size:15px}
+#left{left:8px}#right{right:8px}
+#caseMeta{overflow-wrap:anywhere}#caseMeta p{font-size:16px}
+#caseMeta h3{margin-top:5px}
+details{border-top:1px solid var(--rule);padding:11px 0;color:var(--quiet)}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details p{margin:8px 0 0;font-size:16px}
+footer{padding:32px 0 50px;font-size:14px;color:var(--quiet)}
+footer a{color:var(--teal)}code{font-family:Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:800px){main,.wrap{width:calc(100% - 34px)}body{font-size:16px}nav span{flex-basis:100%}.dual,.compare{grid-template-columns:1fr;gap:18px}th,td{padding:10px 9px}section{padding:32px 0}h1{margin-top:30px}.actions button{padding:8px 10px}.live{overflow:auto}.live svg{min-width:610px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header{background:white;color:black}nav,.actions,#handle{display:none}#major,.intro{color:black}section{break-inside:avoid;padding:18px 0}table{font-size:10px}td,th{padding:6px}details p{display:block}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><span>计算机视觉课程设计 · RF-DETR-Seg Small</span>
+<a href="#results">留出集</a><a href="#examples">看图比较</a><a href="#pairs">相邻车对</a>
+<a href="#method">加权方法</a><a href="#curves">训练曲线</a><a href="#review">复核</a></nav>
+<h1>相邻车辆的轮廓能分得更清楚吗？</h1>
+<p class="intro"><span id="major"></span> <span id="finding"></span></p>
+</div></header>
+<main>
+<section id="results">
+<div class="number">01　独立评测</div>
+<div class="flex"><h2>留出集上的检测与分割</h2><div class="actions" id="scope">
+<button data-v="all">全部 200 张</button><button data-v="adjacent" aria-pressed="true">含相邻车的 171 张</button></div></div>
+<p class="minor" id="scopeNote"></p>
+<div class="tableWrap"><table id="aps"><thead><tr><th>模型或训练方法</th><th>Box AP</th><th>Mask AP</th><th>Boundary AP</th><th>Box AP50</th><th>Mask AP50</th><th>边界 AP50</th></tr></thead><tbody></tbody></table></div>
+<p id="differences"></p>
+<p class="minor">A 使用官方多类权重，Z 是单类汽车分类层迁移后的起点。B、C、D 独立训练，比较时使用各自开发集表现最好的轮次。浅绿色标出研究方法 D。</p>
+<details style="margin-top:18px"><summary>展开固定阈值下的精确率、召回率和 F1</summary>
+<p>下表以车掩膜 IoU ≥ 0.50、候选分数 ≥ 0.40 为准。精确率回答报出来的车有多少是真的，召回率回答标注的汽车找到了多少。F1 是两者的调和平均数。AP 使用全部保留候选。</p>
+<div class="tableWrap"><table id="fixed"><thead><tr><th>方法</th><th>正确匹配</th><th>误报</th><th>漏检</th><th>精确率</th><th>召回率</th><th>F1</th></tr></thead><tbody></tbody></table></div></details>
+</section>
+<section id="examples">
+<div class="number">02　离线演示</div>
+<div class="flex"><h2>同一对车辆的边界变化</h2><div class="actions" id="chooseCase"></div></div>
+<p>拖动滑杆切换左右两幅结果。青色与橙色始终对应同一对车，白线为真实轮廓，粉色表示两张预测掩膜重叠。</p>
+<div class="compare"><div>
+<div class="stage"><img id="before" alt="左侧掩膜"><img id="after" alt="右侧掩膜"><div id="line"></div><span id="left"></span><span id="right"></span></div>
+<input id="handle" type="range" min="0" max="100" value="50" aria-label="改变比较分割线位置">
+<div class="actions" id="compareMode"><button data-v="C,D" aria-pressed="true">整圈 / 相邻</button><button data-v="B,D">原始 / 相邻</button><button data-v="GT,D">标注 / 相邻</button><button data-v="GT,C">标注 / 整圈</button></div>
+</div><div id="caseMeta"></div></div>
+<p class="minor" style="margin-top:16px">选图规则为 B、C、D 均找到了两辆车，且相邻带至少有 32 个网格像素。展示 D 相对 C 局部误差降低与升高幅度最大的车对。示例便于观察，整体效果见上表。</p>
+</section>
+<section id="pairs"><div class="number">03　局部诊断</div>
+<h2>两车都能找到吗？相接的地方分错了多少？</h2>
+<p id="pairNote"></p>
+<div class="tableWrap"><table id="pairTable"><thead><tr><th>方法</th><th>都找到</th><th>只找到一辆</th><th>都漏掉</th><th>两车检出率 ↑</th><th>共同车对局部错误率 ↓</th></tr></thead><tbody></tbody></table></div>
+<p id="pairDelta"></p>
+<p class="minor">车对以标注为准，按原图掩膜做一对一匹配。相邻区域按 384 网格计算。局部错误率仅统计 B、C、D 都成功匹配的相同车对，不能代表未检出的车辆。</p>
+</section>
+<section id="method"><div class="number">04　损失改动</div>
+<h2>哪些像素需要额外关注？</h2>
+<p>当两辆车只隔几像素，整体轮廓大致正确也可能把邻车的一部分分进来。下图在同一对车上标出两种加权区域，黄色表示候选加权带。</p>
+<div class="dual"><figure><img id="bandC" alt="整圈边界带"><figcaption><strong>C　整圈边界</strong>　半径为 2 个像素，覆盖车身内外侧的轮廓带。</figcaption></figure><figure><img id="bandD" alt="相邻边界带"><figcaption><strong>D　相邻边界</strong>　只保留距另一辆车 4 像素内的轮廓带。</figcaption></figure></div>
+<p id="weighting"></p>
+<p class="minor">图源为 Cityscapes 开发集，图像 ID 644。黄色表示几何定义的区域，训练使用经数据增强的掩膜，并在采样点上计算损失。</p>
+</section>
+<section id="curves"><div class="number">05　训练记录</div>
+<div class="flex"><h2>20 轮开发集曲线</h2><div class="actions" id="curveMode">
+<button data-v="mask" aria-pressed="true">Mask AP</button><button data-v="box">Box AP</button><button data-v="loss">训练损失</button></div></div>
+<p class="minor">移到曲线上或用下方滑杆查看每一轮。用开发集 Mask AP 选择各组权重，同分取较早轮次。</p>
+<div class="live" id="plot"></div><input aria-label="查看第几轮" id="epoch" type="range" min="1" max="20" step="1" value="20" style="width:100%;accent-color:#006b63">
+<div class="legend" id="train_readout"></div>
+<div class="tableWrap"><table id="trains"><thead><tr><th>方法</th><th>选中轮次</th><th>开发集 Mask AP</th><th>重载复评</th><th>耗时（分钟）</th><th>峰值分配（MiB）</th></tr></thead><tbody></tbody></table></div>
+<p class="minor">本机使用 RTX 3060 Laptop GPU，训练 600 张，开发 100 张。开发集使用训练框架的验证流程，最终评测读取原尺寸标注。两张表的数值不直接相减。</p>
+</section>
+<section id="review"><div class="number">06　结果复核</div>
+<h2>答辩时需要说明的范围</h2>
+<details open><summary>为什么单张图效果不错，AP 仍然有限？</summary><p id="limits"></p></details>
+<details><summary>主指标如何计算？</summary><p>以 Cityscapes 原图 2048 × 1024 为准，采用宽 11 像素的内侧轮廓带。非群组目标的重合度取掩膜 IoU 和边界带 IoU 的较小值，再按 COCO 的 10 个 IoU 阈值和 101 个召回点计算 AP。AP50 只考察 0.50 这一个阈值。</p></details>
+<details><summary>为什么报告差值区间？</summary><p>同一次抽取的整张图像同时用于各模型，按图像有放回抽样 1,000 次，用差值的 2.5% 和 97.5% 分位数估计区间。区间覆盖零时，分数的小幅变化不足以表明方法稳定占优。区间只反映图像抽样波动，未包含重新训练的波动。</p></details>
+<details><summary>如何核对实验？</summary><p id="audit"></p><p>测评目录为 <code>runs\citycars_1217\results_frozen_test</code>。打开 <code>results.csv</code> 可核对汇总值，<code>pairs.jsonl</code> 包含逐车对明细。每组的 <code>history.jsonl</code> 保存逐轮记录。</p></details>
+</section>
+<footer>本地离线演示　·　中国科学技术大学计算机视觉课程设计　·　2026 年 12 月 17 日<br>图像和标注来自 <a href="https://www.cityscapes-dataset.com/">Cityscapes</a>，模型来自 <a href="https://github.com/roboflow/rf-detr">Roboflow RF-DETR</a>。边界度量参考 <a href="https://arxiv.org/abs/2103.16562">Cheng 等，CVPR 2021</a>。页面内结果可离线查看，文献链接需联网。<br>使用 Codex 辅助实现、执行实验与整理结果。局部图像仅用于课程研究演示，请勿作为数据集分发。</footer>
+</main>
+<script id="payload" type="application/json">$$PAYLOAD$$</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), {data:d,pictures:p}=JSON.parse($('payload').textContent);
+const fixed=(n,k=2)=>n.toFixed(k), percent=n=>n===null?'—':fixed(100*n)+'%', signed=n=>(n>0?'+':'')+fixed(100*n), delim=n=>n.toLocaleString('zh-CN');
+const a=['A','Z','B','C','D'], fit=['B','C','D'], names=d.labels, C={B:'#5f657b',C:'#b35409',D:'#006b63'};
+function table(id,keys,get){
+ $(id).tBodies[0].innerHTML=keys.map(k=>'<tr class="'+k.toLowerCase()+'"><td>'+k+'　'+names[k]+'</td>'+get(k).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+}
+function activate(id,fn){
+ const all=[...$(id).querySelectorAll('button')];
+ all.forEach(btn=>btn.addEventListener('click',()=>{all.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));fn(btn.dataset.v)}));
+ if(all.length)(all.find(b=>b.getAttribute('aria-pressed')==='true')||all[0]).click();
+}
+function effect(o){return signed(o.estimate)+' 个百分点，95% 区间 ['+o.interval.map(signed).join(', ')+']'}
+const primary=d.intervals.boundary_adjacent['D-C'];
+$('major').textContent='171 张含相邻车辆的图上，D 相对 C 的 Boundary AP 变化为 '+effect(primary)+'。';
+$('finding').textContent=d.conclusion;
+activate('scope',s=>{
+ const n=d.models.B[s].mask;
+ $('scopeNote').textContent=n.images+' 张图，'+delim(n.positives)+' 辆独立汽车。AP 按 0 到 100 表示，越高越好。'+(s==='adjacent'?'本表保留这些图中的全部汽车。':'本地留出集来自官方验证集，不代表官方测试榜。');
+ table('aps',a,k=>{const {box:b,mask:m,boundary:g}=d.models[k][s];return [b.AP,m.AP,g.AP,b.AP50,m.AP50,g.AP50].map(v=>fixed(v))});
+ table('fixed',a,k=>{const r=d.models[k][s].mask;return [r.TP,r.FP,r.FN,...[r.precision,r.recall,r.F1].map(v=>fixed(v)+'%')]});
+ const v=d.intervals['boundary_'+s];
+ $('differences').textContent='边界 AP 差值　D 减 C 为 '+effect(v['D-C'])+'。D 减 B 为 '+effect(v['D-B'])+'。';
+});
+const u=d.pairs;
+$('pairNote').textContent=delim(u.pairs)+' 对相邻汽车中，有 '+delim(u.common_BCD)+' 对在三种训练方法下都被找到，来自 '+u.common_images+' 张图。';
+table('pairTable',a,k=>{const r=u.models[k];return [r.both,r.one,r.neither,percent(r.recall),percent(r.common_error)]});
+$('pairDelta').textContent='D 相对 C 的两车检出率变化为 '+effect(u.recall_delta['D-C'])+'。'+(u.common_BCD?'共同车对的局部错误率变化为 '+effect(u.error_delta['D-C'])+'。':'');
+$('bandC').src=p.bands_C;$('bandD').src=p.bands_D;
+$('weighting').textContent='落在黄色区域的采样点权重为 3，其余为 1。每辆车先按权重和归一化，Dice、分类、检测框损失和匹配方式保持不变。20 轮中，C 和 D 被加权的采样点分别占 '+percent(d.training.C.fraction)+' 和 '+percent(d.training.D.fraction)+'。';
+const caseNames={lower:'D 局部误差降低',higher:'D 局部误差升高',equal:'局部误差相同'};
+let view=Object.keys(d.cases)[0],mode='C,D';
+function reveal(){
+ const t=Number($('handle').value);
+ $('after').style.clipPath='inset(0 0 0 '+t+'%)';$('line').style.left=t+'%';
+}
+function renderCase(){
+ const [l,r]=mode.split(','),obj=d.cases[view],titles={GT:'真实标注',B:'B 原始',C:'C 整圈',D:'D 相邻'};
+ $('before').src=p[view+'_'+l];$('after').src=p[view+'_'+r];
+ $('left').textContent=titles[l];$('right').textContent=titles[r];
+ const values=fit.map(k=>'<p>'+k+'　'+names[k]+'　<strong>'+percent(obj.arms[k].error)+'</strong></p>').join('');
+ $('caseMeta').innerHTML='<h3>图像 '+obj.image_id+' · 局部错误率</h3>'+values+'<hr style="border:none;border-top:1px solid #c7d3cf"><p class="accent">D 减 C　'+signed(obj.arms.D.error-obj.arms.C.error)+' 个百分点</p><p class="minor">车对编号 '+obj.gt.join(' / ')+'<br>相邻区域 '+obj.pixels+' 个网格像素</p>';
+ reveal();
+}
+if(view){
+ $('chooseCase').innerHTML=Object.keys(d.cases).map(k=>'<button data-v="'+k+'">'+caseNames[k]+'</button>').join('');
+ activate('chooseCase',v=>{view=v;renderCase()});
+ activate('compareMode',v=>{mode=v;renderCase()});
+ $('handle').addEventListener('input',reveal);
+}else{$('examples').hidden=true}
+table('trains',fit,k=>{const r=d.training[k];return [r.best_epoch,fixed(100*r.mask_AP),fixed(100*r.replay.mask),fixed(r.seconds/60,1),fixed(r.peak_MiB,1)]});
+let curve='mask';
+function trainingPlot(){
+ const W=1080,H=268,L=58,R=28,T=18,base=H-36,series=fit.map(k=>d.training[k][curve]),values=series.flat();
+ const low=Math.floor(Math.min(...values)*2-0.1)/2,high=Math.ceil(Math.max(...values)*2+0.1)/2;
+ const x=i=>L+(W-L-R)*i/19,y=v=>T+(base-T)*(high-v)/(high-low),epoch=Number($('epoch').value)-1;
+ let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="各方法逐轮曲线"><g fill="#47606a" font-family="Microsoft YaHei, sans-serif" font-size="15">';
+ for(let j=0;j<=4;j++){
+  const v=low+(high-low)*j/4;
+  svg+='<path d="M '+L+' '+y(v)+' H '+(W-R)+'" stroke="#cad6d4"/><text text-anchor="end" x="'+(L-9)+'" y="'+(y(v)+5)+'">'+fixed(v)+'</text>';
+ }
+ for(let j=0;j<20;j++)svg+='<text text-anchor="middle" x="'+x(j)+'" y="'+(H-8)+'">'+(j+1)+'</text>';
+ svg+='<path stroke="#54787f" stroke-dasharray="4 4" d="M '+x(epoch)+' '+T+' V '+base+'"/>';
+ for(const k of fit){
+  const t=d.training[k][curve];
+  svg+='<polyline points="'+t.map((v,i)=>x(i)+','+y(v)).join(' ')+'" fill="none" stroke="'+C[k]+'" stroke-width="3"/><circle cx="'+x(epoch)+'" cy="'+y(t[epoch])+'" r="5" fill="'+C[k]+'" stroke="#fff"/>';
+ }
+ $('plot').innerHTML=svg+'</g></svg>';
+ $('train_readout').innerHTML='第 '+(epoch+1)+' 轮'+fit.map(k=>'<span style="color:'+C[k]+'">'+k+'　'+names[k]+'　'+fixed(d.training[k][curve][epoch])+'</span>').join('');
+}
+activate('curveMode',v=>{curve=v;trainingPlot()});
+$('epoch').oninput=trainingPlot;
+$('plot').addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse')return;
+ const box=$('plot').querySelector('svg').getBoundingClientRect();
+ const chosen=Math.max(1,Math.min(20,1+Math.round(((e.clientX-box.left)/box.width*1080-58)*19/(1080-86))));
+ if(chosen!==Number($('epoch').value)){$('epoch').value=chosen;trainingPlot()}
+});
+const sc=d.scale['96'];
+$('limits').textContent='单张照片能演示推理，AP 还会考察漏检、误报和定位精度。只用标注做缩放实验，871 辆车的掩膜经 96 × 96 网格还原，区域 IoU 达到 0.75 的有 '+sc.mask75+' 辆，同时满足边界要求的有 '+sc.boundary75+' 辆。这是分辨率诊断，不是模型分数。';
+$('audit').textContent='B、C、D 从同一份初始参数出发，训练种子为 42。每组 3,000 次参数更新，'+d.stats.same_epoch_orders.filter(Boolean).length+' / 20 轮的三组图像顺序摘要相同。测试子集在正式训练前已由标注确定。';
+</script></body></html>

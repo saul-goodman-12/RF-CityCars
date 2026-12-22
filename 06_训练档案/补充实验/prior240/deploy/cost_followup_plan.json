@@ -1,0 +1,38 @@
+{
+  "methods": [
+    "B384",
+    "Gate384",
+    "RGB384",
+    "B672"
+  ],
+  "frames": 208,
+  "indices": [
+    32,
+    239
+  ],
+  "rounds": 4,
+  "bands": [
+    [
+      0,
+      7
+    ],
+    [
+      8,
+      15
+    ],
+    [
+      16,
+      23
+    ],
+    [
+      24,
+      999
+    ]
+  ],
+  "plan": "0a9f18691c30778bffdb76a46941f0a19ee84cd6c785db3f9c17cf4e8c9e834b",
+  "code": "2bcd01a796206c01ba08a8594d977bac57ebdb534d3143d66aa273f6cbb9f1fc",
+  "deployment": "947d357e5f502be0a1aa4543e249da924ff05a0467d232f1f323fe351a1173c9",
+  "initial": "d2d5679bd4781a2940e6bf1e9afc63616ecd5749a3e586b577044be553924525",
+  "previous": "ebcbb7915cfdad5e7d0e4103b357d4de19e71b844be0f735bf99d11212e661ee",
+  "purpose": "Follow-up after looking at initial 32 and previously used 160. Held back from primary timing only. No tuning. 4 methods x remaining 208 frames x 4 same-frame Latin rotations. Within-frame median RGB384 minus B672. Condition on n RGB384 regions, not on GT count. Timing differences are descriptive, not different accuracy results. Batch=1. Time from decoded PIL to device masks, CUDA synchronized."
+}

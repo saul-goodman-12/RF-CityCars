@@ -1,0 +1,53 @@
+{
+  "all": {
+    "n": 1468,
+    "any_outside": 154,
+    "all_inside": 1314,
+    "max_lt_95": 50,
+    "max_lt_75": 4,
+    "mean_max": 0.9941326131900303,
+    "mean_B": 0.7727574987051365,
+    "mean_RGB42": 0.8267424954238969
+  },
+  "worse": {
+    "n": 174,
+    "any_outside": 27,
+    "all_inside": 147,
+    "max_lt_95": 9,
+    "max_lt_75": 1,
+    "mean_max": 0.9901593712185898,
+    "mean_B": 0.7241957551877344,
+    "mean_RGB42": 0.6927021379487196
+  },
+  "illustration": [
+    {
+      "image": 914,
+      "ann": 192,
+      "index": 6,
+      "left": 0,
+      "top": 412,
+      "right": 223,
+      "bottom": 610,
+      "pixels": 12332,
+      "outside": 0,
+      "upper_iou": 1.0,
+      "base": 0.6973472976072166,
+      "final": 0.6558143219264893
+    },
+    {
+      "image": 1118,
+      "ann": 2139,
+      "index": 0,
+      "left": 1103,
+      "top": 400,
+      "right": 1329,
+      "bottom": 489,
+      "pixels": 6360,
+      "outside": 0,
+      "upper_iou": 1.0,
+      "base": 0.7556847545219638,
+      "final": 0.8390689704412395
+    }
+  ],
+  "note": "Native GT pixels inside the editable rectangle divided by all target pixels. Condition on box matches score >=.4 and box IoU >=.5. Assumes arbitrary perfect output inside the rectangle. Not an AP estimate and not a computationally achievable score."
+}

@@ -1,0 +1,39 @@
+{
+  "names": [
+    "B",
+    "RGB42"
+  ],
+  "checked_frames": 100,
+  "timed_frames_per_pass": 50,
+  "repeats": 3,
+  "scope": "Decoded PIL to GPU masks/boxes/scores, batch 1, synchronized. Includes CPU refinement path. Both models kept resident. Alternating order after verification warmup. No display or file I/O.",
+  "timings": {
+    "B": {
+      "n": 150,
+      "median_ms": 46.81785000866512,
+      "mean_ms": 46.989427333658874,
+      "p95_ms": 53.75015499812434,
+      "reps": 3,
+      "rep_medians_ms": [
+        47.20865000854246,
+        46.92434999742545,
+        46.42554999736603
+      ],
+      "peak_allocated_MiB": 586.72314453125
+    },
+    "RGB42": {
+      "n": 150,
+      "median_ms": 90.4484999991837,
+      "mean_ms": 96.15298733338325,
+      "p95_ms": 145.0010949956777,
+      "reps": 3,
+      "rep_medians_ms": [
+        91.33830000064336,
+        90.4484999991837,
+        89.41525000409456
+      ],
+      "peak_allocated_MiB": 638.083984375
+    }
+  },
+  "median_change_pct": 93.1923400635513
+}

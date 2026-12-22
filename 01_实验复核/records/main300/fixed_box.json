@@ -1,0 +1,153 @@
+{
+  "pair": {
+    "n": 850,
+    "images": 203,
+    "mean_pct": {
+      "B": 19.156593277624935,
+      "Shape42": 18.841702688335456,
+      "RGB42": 14.234246837591405,
+      "Rival42": 14.621909676857706,
+      "reduction": 4.922346440033533
+    },
+    "intervals": {
+      "B": {
+        "points": 19.156593277624935,
+        "interval": [
+          18.461967914044916,
+          19.8787347268345
+        ]
+      },
+      "Shape42": {
+        "points": 18.841702688335456,
+        "interval": [
+          18.131417355427327,
+          19.548439207187858
+        ]
+      },
+      "RGB42": {
+        "points": 14.234246837591405,
+        "interval": [
+          13.486919380592177,
+          14.994433691416969
+        ]
+      },
+      "Rival42": {
+        "points": 14.621909676857706,
+        "interval": [
+          13.851722002073897,
+          15.375118008092135
+        ]
+      },
+      "reduction": {
+        "points": 4.922346440033533,
+        "interval": [
+          4.5257012759578155,
+          5.293156460426291
+        ]
+      }
+    },
+    "total_pairs": 3361,
+    "improved": 638,
+    "ties": 79,
+    "worse": 133
+  },
+  "within_car": {
+    "n": 1212,
+    "images": 243,
+    "mean_pct": {
+      "B_near": 24.529252335494842,
+      "B_other": 21.701941434037543,
+      "Shape42_near": 24.221021993798804,
+      "Shape42_other": 20.01378341798508,
+      "RGB42_near": 18.26349496335341,
+      "RGB42_other": 13.959714898233791,
+      "Rival42_near": 18.726325051801457,
+      "Rival42_other": 14.016678049112985,
+      "near_gain": 6.265757372141399,
+      "other_gain": 7.742226535803742,
+      "excess": -1.4764691636623495
+    },
+    "intervals": {
+      "B_near": {
+        "points": 24.529252335494842,
+        "interval": [
+          23.872149095001067,
+          25.195534454309104
+        ]
+      },
+      "B_other": {
+        "points": 21.701941434037543,
+        "interval": [
+          21.048398235477034,
+          22.340828653128572
+        ]
+      },
+      "Shape42_near": {
+        "points": 24.221021993798804,
+        "interval": [
+          23.57276225678115,
+          24.898022346635457
+        ]
+      },
+      "Shape42_other": {
+        "points": 20.01378341798508,
+        "interval": [
+          19.39891002811308,
+          20.590249071966976
+        ]
+      },
+      "RGB42_near": {
+        "points": 18.26349496335341,
+        "interval": [
+          17.661721366441444,
+          18.978930715490634
+        ]
+      },
+      "RGB42_other": {
+        "points": 13.959714898233791,
+        "interval": [
+          13.403759491992977,
+          14.515898338142623
+        ]
+      },
+      "Rival42_near": {
+        "points": 18.726325051801457,
+        "interval": [
+          18.085719718430983,
+          19.395468000722392
+        ]
+      },
+      "Rival42_other": {
+        "points": 14.016678049112985,
+        "interval": [
+          13.47091820028642,
+          14.577573838400454
+        ]
+      },
+      "near_gain": {
+        "points": 6.265757372141399,
+        "interval": [
+          5.745648928525824,
+          6.714931638278073
+        ]
+      },
+      "other_gain": {
+        "points": 7.742226535803742,
+        "interval": [
+          7.291518758224695,
+          8.223198732799421
+        ]
+      },
+      "excess": {
+        "points": -1.4764691636623495,
+        "interval": [
+          -2.0938344379592126,
+          -0.9203742543589032
+        ]
+      }
+    }
+  },
+  "script_sha": "66e13361cbb82c0dd5f24d510289c844647aa8b46390a0a6db3c3d7693c0a867",
+  "frames": 300,
+  "scope": "Post-hoc on old300 and repeated on new240. At 384. Box >=.5 and score >=.4, 1:1. Pair uses both cars in the union of facing zones. Within-car compares the two disjoint portions of one GT border, considering all independent neighboring GTs regardless of detection. Eligibility requires one matched car and both portions nonempty. Positive differences mean fewer errors. Equal weight per pair or car. Resample all frames together 1000 times."
+}

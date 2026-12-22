@@ -1,0 +1,12 @@
+# Install PyTorch and torchvision from the matching wheel index first.
+numpy>=1.26,<3
+pillow>=10
+scipy>=1.12
+opencv-python-headless>=4.9,<6
+pycocotools>=2.0.8
+requests>=2.30
+tqdm>=4.66
+pydantic>=2.10,<3
+pyDeprecate>=0.9,<0.10
+pyyaml>=6
+defusedxml>=0.7

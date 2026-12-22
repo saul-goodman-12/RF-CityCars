@@ -1,0 +1,30 @@
+{
+  "selection": "official train, remove city_sequence from earlier local manifests, confirm and defense160. Pick one per sequence in SHA256(mechanism-v1/+filename) order. Not unseen cities or an external dataset.",
+  "seeds": [
+    42,
+    73,
+    101
+  ],
+  "arms": [
+    "RGB",
+    "Shape",
+    "NoDetail",
+    "Binary",
+    "Direct",
+    "Photo",
+    "Low",
+    "Equal"
+  ],
+  "changes": {
+    "Low": "Only replace native RGB with the actual normalized 384 input inverted to uint8 and resized to native size bilinearly; recompute detail.",
+    "NoDetail": "Only zero the three RGB-minus-local-mean channels.",
+    "Binary": "Replace both distance pathways with zero network channel and fixed +/-1 skip. Not a sweep of possible constants.",
+    "Equal": "Only remove 3:1 pixel weighting of BCE. Keep Dice.",
+    "Direct": "RGB and resized target mask, direct output. No colour differences, distance input or skip.",
+    "Photo": "As Direct but also zero the mask. Region size and center still encode location."
+  },
+  "train": "Same 3876+636 pair caches, initialization, order and flips as existing RGB of same seed. Same 24 epochs, batch 32, AdamW, earliest best development paired crop IoU. Same 228129 trainable parameters with unused channels zeroed. B42 always fixed.",
+  "primary": "Difference of COCO-style mask AP RGB42 minus Low42 on the 240 car frames at 384. Paired image resampling, 1000 replicates, seed 1218. 73,101 are head-only replications. No tuning or selection on these frames.",
+  "secondary": "B vs RGB, RGB vs Shape, NoDetail, Binary, Direct, Equal; Direct vs Photo. All-image mask AP and full boundary AP on adjacent images; compare fixed proposals. Report all signs, not corrected for multiple tests.",
+  "external_checks": "Exploratory. Transfer original car RGB42 to A (COCO weights) at 384 for car, person incl rider, bike. Also compare B672 and RGB672. Other speed and practicality analyses exploratory. No claim of external dataset generalization."
+}

@@ -1,0 +1,24 @@
+{
+  "all": {
+    "n": 1347,
+    "any_outside": 128,
+    "all_inside": 1219,
+    "max_lt_95": 46,
+    "max_lt_75": 10,
+    "mean_max": 0.9937213528418521,
+    "mean_B": 0.7782428612347185,
+    "mean_RGB42": 0.8287053917191872
+  },
+  "worse": {
+    "n": 193,
+    "any_outside": 17,
+    "all_inside": 176,
+    "max_lt_95": 9,
+    "max_lt_75": 0,
+    "mean_max": 0.9943967681973113,
+    "mean_B": 0.7525537054599684,
+    "mean_RGB42": 0.7246697333383608
+  },
+  "illustration": [],
+  "note": "Native GT pixels inside the editable rectangle divided by all target pixels. Condition on box matches score >=.4 and box IoU >=.5. Assumes arbitrary perfect output inside the rectangle. Not an AP estimate and not a computationally achievable score."
+}

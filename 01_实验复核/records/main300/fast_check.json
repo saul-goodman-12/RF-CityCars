@@ -1,0 +1,16 @@
+{
+  "frames": 300,
+  "car_candidates": 27170,
+  "refined": 4524,
+  "exact_matches": true,
+  "prediction_sha256": {
+    "B": "12b4cc18cc74e82cb2c19736a52dcfeb3ae3d941c9ef01e0ad1b6dbaeb013079",
+    "RGB42": "a150010c12e13612b848bb7989b80d06196768d9f1bcc7dfedac0e412a13510a"
+  },
+  "code": {
+    "speed.py": "51cbf1284977e54ccc1b69678965560695328e600a46ea9313dcde1a81ca6c61",
+    "fast.py": "d55696fe8364c9c411d0dfe023cd7e7d8a6d9b3ef05d40d7748a094e8d5959f4"
+  },
+  "lock": "df292a969d31802a104f75fd0942bf09cd35e581e3a1af3eb9b7be3b0bc6b890",
+  "tag": "RGB42"
+}

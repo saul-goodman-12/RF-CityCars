@@ -1,0 +1,32 @@
+{
+  "384": {
+    "resolution": 384,
+    "seed": 42,
+    "position": 32,
+    "encoder_frozen": true,
+    "annotations": {
+      "train": "b6a9c2ac3323bd46c34fa97576115f9bff70e50fa3148e84fc83450e88f57ad4",
+      "valid": "8669461c36ef0efe9d876ff3e6a194402d9571bba294efdfd8bd2ac333923f94"
+    },
+    "initial": "7fc8861893de842e5f877d7be202936d659a4a62ed16184074513122aa4cac43",
+    "batch": 2,
+    "accum": 2,
+    "lr": 1e-05,
+    "selected": 14
+  },
+  "672": {
+    "resolution": 672,
+    "seed": 42,
+    "position": 32,
+    "encoder_frozen": true,
+    "annotations": {
+      "train": "b6a9c2ac3323bd46c34fa97576115f9bff70e50fa3148e84fc83450e88f57ad4",
+      "valid": "8669461c36ef0efe9d876ff3e6a194402d9571bba294efdfd8bd2ac333923f94"
+    },
+    "initial": "7fc8861893de842e5f877d7be202936d659a4a62ed16184074513122aa4cac43",
+    "batch": 2,
+    "accum": 2,
+    "lr": 1e-05,
+    "selected": 18
+  }
+}

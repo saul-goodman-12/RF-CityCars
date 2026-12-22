@@ -1,0 +1,95 @@
+{
+  "note": "Descriptive, added after seeing primary results. Not an independent confirmation.",
+  "primary": "RGB42-B",
+  "transitions": {
+    "pairs": 3361,
+    "common": 719,
+    "gained": 74,
+    "lost": 5,
+    "neither_complete": 2563,
+    "improved": 550,
+    "worse": 105,
+    "unchanged": 64,
+    "mean_delta": -0.04937120310887128,
+    "median_delta": -0.04629629629629631
+  },
+  "other": {
+    "B": {
+      "mask": {
+        "images": 44,
+        "positives": 64,
+        "AP": 0.5255569242277194,
+        "AP50": 0.7410398203244807,
+        "AP75": 0.5395811314057708,
+        "TP": 45,
+        "FP": 1,
+        "FN": 19,
+        "precision": 0.9782608695652174,
+        "recall": 0.703125,
+        "F1": 0.8181818181818182
+      },
+      "boundary": {
+        "images": 44,
+        "positives": 64,
+        "AP": 0.12665936067141734,
+        "AP50": 0.5095121655871467,
+        "AP75": 0.003025915461219255,
+        "TP": 34,
+        "FP": 12,
+        "FN": 30,
+        "precision": 0.7391304347826086,
+        "recall": 0.53125,
+        "F1": 0.6181818181818182
+      }
+    },
+    "RGB42": {
+      "mask": {
+        "images": 44,
+        "positives": 64,
+        "AP": 0.576297986383619,
+        "AP50": 0.7393458533141514,
+        "AP75": 0.658335409059746,
+        "TP": 44,
+        "FP": 2,
+        "FN": 20,
+        "precision": 0.9565217391304348,
+        "recall": 0.6875,
+        "F1": 0.8
+      },
+      "boundary": {
+        "images": 44,
+        "positives": 64,
+        "AP": 0.26379980327633856,
+        "AP50": 0.6696742233128442,
+        "AP75": 0.15662516574971558,
+        "TP": 41,
+        "FP": 5,
+        "FN": 23,
+        "precision": 0.8913043478260869,
+        "recall": 0.640625,
+        "F1": 0.7454545454545455
+      }
+    }
+  },
+  "intervals": {
+    "mask": {
+      "estimate": 0.050741062155899574,
+      "interval": [
+        0.02729422529952842,
+        0.07908942312634243
+      ],
+      "draws": 1000
+    },
+    "boundary": {
+      "estimate": 0.13714044260492123,
+      "interval": [
+        0.09420259942350946,
+        0.1894040999370669
+      ],
+      "draws": 1000
+    }
+  },
+  "code": "9e833da4bbebebe14f7ecc3f181618342b2775707172c0598a33d6c222d4113d",
+  "pairs_sha256": "4a5ebfd31908f3fa4a20d9e4c51b9e1f14b8d380758fe52988a3b6445d197864",
+  "lock": "df292a969d31802a104f75fd0942bf09cd35e581e3a1af3eb9b7be3b0bc6b890"
+}

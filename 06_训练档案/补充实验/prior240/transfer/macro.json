@@ -1,0 +1,31 @@
+{
+  "means": {
+    "A": 22.65829382056537,
+    "Refined": 23.456895840084087,
+    "CarOnly": 24.037510359598397
+  },
+  "comparisons": {
+    "Refined-A": {
+      "estimate": 0.798602019518718,
+      "interval": [
+        -0.31464963787223776,
+        1.8064683538250266
+      ]
+    },
+    "CarOnly-A": {
+      "estimate": 1.3792165390330275,
+      "interval": [
+        1.2834408997494657,
+        1.469894410280176
+      ]
+    },
+    "CarOnly-Refined": {
+      "estimate": 0.5806145195143095,
+      "interval": [
+        -0.40490677351029003,
+        1.6748687873086536
+      ]
+    }
+  },
+  "scope": "Exploratory equal-weight macro over seven mapped foreground classes only. All categories evaluated on the same 240 frames. Same 1000 image draws across classes. Not COCO-80 or official Cityscapes AP."
+}
