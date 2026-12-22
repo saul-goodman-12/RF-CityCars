@@ -1,10 +1,12 @@
 # Cityscapes 整图推理与评分
 
-在相同的 300 张图上比较 B42 和 B42 + RGB42。先试一张确认环境正常，再跑整批。全程使用已有权重。另见[细化器补充训练](../01_实验复核/训练过程)和[历史评分表](../01_实验复核/records/main300/scores.csv)。
+**丁浩杰负责这一项整图复核。** 用已发布的 B42 和 RGB42 在相同的 300 张图上比较细化前后效果。先试一张确认环境正常，再跑整批。此流程只做推理和评分，可独立于训练复现进行。
+
+本轮只有丁浩杰另做一次 RGB42 局部训练复现，步骤见组内仓库 `01_实验复核/训练过程/README.md`。新目录 `RGB42_Ding_repro` 记录开发集裁块 IoU。本目录的 `predict.py` 校验发布权重，不能将新权重改名替换，也不能将本次整图 AP 记作新权重的成绩。
 
 ## 准备
 
-- 从 main 下载并解压，保持 `03_工程源码` 和 `04_模型实验` 同级。在 **04_模型实验** 里打开 PowerShell。
+- 解压项目，保持 `03_工程源码` 和 `04_模型实验` 同级。在 **04_模型实验** 里打开 PowerShell。
 - 单独解压 [v4.0 主包](https://github.com/saul-goodman-12/RF-CityCars/releases/download/v4.0/RF-CityCars-team-v4.zip)，仅复制其中 `04_模型实验/weights/B42.pt` 和 `RGB42.pt` 到本目录的 `weights`。程序会核对[权重摘要](weights/SHA256SUMS)。GitHub 源码 ZIP 不含权重。
 - 按 [Cityscapes 官方说明](https://www.cityscapes-dataset.com/downloads/)取得 `leftImg8bit_trainvaltest.zip` 和 `gtFine_trainvaltest.zip`，放到同一目录。两份原包可直接读取，也支持解压后的 `leftImg8bit` 和 `gtFine` 目录。保留原始 PNG 和文件名。
 
@@ -71,7 +73,9 @@ $py = '.\.venv\Scripts\python.exe'
 | `scores.csv` | 两行均检查 main300、full、300 张、2,770 辆车。比较 Mask AP、AP50、AP75、Box AP 和候选数 |
 | 各图 `predictions.json` | 留在本机供评分复核，保留原目录结构 |
 
-这里计算整图 Mask AP 和 Box AP。边界 AP 与置信区间请查[存档口径](../01_实验复核)。若得到 subset，写清图号和数量，仅在同一子集内比较。设备和数值精度可能影响实测结果，应如实记录差异。
+将实测 `scores.csv` 与组内仓库 `01_实验复核/records/main300/scores.csv` 中的 `B`、`RGB42` 对照。整图取 `scope=all` 且 `kind=mask` 或 `box`，历史 Mask AP 为 34.00 和 41.33，Box AP 均为 45.71。若本次结果为 `subset`，写清图号和数量，仅在同一子集内比较。记录设备、数值精度及差异。
+
+`score.py` 不计算边界 AP 和置信区间。相关统计见组内仓库 `01_实验复核/README.md`。将运行配置、评分表和差异说明交给韩家树，供张雅鑫参考的案例图须注明图号与权重来源。
 
 ## 整理源码
 

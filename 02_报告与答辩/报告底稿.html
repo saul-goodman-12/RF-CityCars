@@ -172,21 +172,18 @@ pre{background:#f1f5f4;color:#173f48;padding:3mm 3.6mm;line-height:1.56;margin:2
 <table class="tight"><thead><tr><th>推理方式</th><th>中位数 ms</th><th>均值 ms</th><th>P95 ms</th><th>峰值分配 MiB</th></tr></thead><tbody><tr><td>基础模型</td><td>46.89</td><td>46.95</td><td>52.72</td><td>586.7</td></tr><tr><td>常规细化</td><td>92.66</td><td>96.61</td><td>154.43</td><td>638.1</td></tr><tr class="hi"><td>裁剪传输细化</td><td>75.38</td><td>76.86</td><td>102.58</td><td>638.1</td></tr></tbody></table>
 <p>50 张开发图各重复 3 次，轮换顺序，批量为 1。从解码后图像计至 GPU 输出原图尺寸掩膜，前后同步，含预处理、裁剪、模型计算与写回，不含读盘、绘图或评分。显存为同时驻留时的 PyTorch 已分配峰值。</p>
 <p>优化实现相对基础模型多用 28.49 ms，与常规实现在 100 张开发图和 300 张主复核图上的 36,313 个候选输出一致。此处使用不同图片及计时流程，不与第 7 页跨表相减。</p>
-<h3>运行环境与外部文件</h3>
-<p>在 Windows 11、RTX 3060 Laptop 6 GB、16 GB 内存上运行。Python 3.13 x64、PyTorch 2.11.0+cu128、torchvision 0.26.0+cu128，需要支持 CUDA BF16 的显卡。</p>
-<p>在 <a href="https://www.cityscapes-dataset.com/downloads/" rel="noreferrer" target="_blank">Cityscapes 官网</a>注册并按条款下载 <code>leftImg8bit_trainvaltest.zip</code> 和 <code>gtFine_trainvaltest.zip</code>，原样放在同一目录。将 <a href="https://repo.roboflow.com/rfdetr/rf-detr-seg-s-ft.pth" rel="noreferrer" target="_blank">官方预训练参数</a>保存至项目内 <code>weights\rf-detr-seg-small.pt</code>。README 列出完整校验值。代码提交包不含数据和权重。</p>
-<h3>主实验重建命令（末行会启动训练）</h3>
-<pre>py -3.13 verify_package.py
-py -3.13 -m venv .venv
-$py = '.\.venv\Scripts\python.exe'
-&amp; $py -m pip install --index-url https://download.pytorch.org/whl/cu128 `
-    -r requirements-cu128.txt
-&amp; $py -m pip install -r requirements-win.txt
-&amp; $py -m pip install --no-deps -e .
-$zip = 'D:\datasets\Cityscapes'
-&amp; $py -B .\citycars_refine\run_course.py all --archives $zip</pre>
-<p class="fine">命令仅供空目录重建，请替换示例路径。组内另用 01_实验复核/review.py 读存档，该工具独立于提交源码。已有权重和运行档案的原机可用 citycars_tools/run.py demo 演示。补充分析见 supplement/README.md。</p>
-<p class="fine">从另一台电脑完整重跑未验证。提交的源码目录不含原始数据与权重。可用上述配方从官方预训练参数生成课设权重，重新训练可能出现数值差异。</p>
+<h3>运行环境与数据</h3>
+<p>Windows 11、RTX 3060 Laptop 6 GB、16 GB 内存，Python 3.13 x64、PyTorch 2.11.0+cu128、torchvision 0.26.0+cu128。训练需支持 CUDA BF16。按 <a href="https://www.cityscapes-dataset.com/downloads/" rel="noreferrer" target="_blank">Cityscapes 官网</a>条款取得 <code>leftImg8bit_trainvaltest.zip</code> 和 <code>gtFine_trainvaltest.zip</code>，放在同一目录。源码包不含数据或权重。</p>
+<h3>使用已发布权重复核 300 图</h3>
+<p>保持 03_工程源码与 04_模型实验同级。按 04 的 README 安装依赖并设置 $py，将<a href="https://github.com/saul-goodman-12/RF-CityCars/releases/tag/v4.0" rel="noreferrer" target="_blank">私有仓库 v4.0 主包</a>的 B42.pt 和 RGB42.pt 放在 04 的 weights 目录。在 04 中运行，替换原包路径和整批输出目录。</p>
+<pre>&amp; $py prepare_data.py --source "D:\datasets\Cityscapes" --batch main300
+&amp; $py predict.py --input .\local_data\main300\images --model 384 --size 384 --head RGB42
+&amp; $py score.py --run ".\my_runs\本次时间戳"</pre>
+<p class="fine">以上仅推理并计算 Mask AP 和 Box AP。完整结果应含 300 图、2,770 辆车。边界 AP 与配对区间可用组内 01_实验复核/review.py 读取存档复算。</p>
+<h3>从头重建主实验会启动多次训练</h3>
+<p>在 03_工程源码的独立副本内按 README 配置环境并重设 $py，将<a href="https://repo.roboflow.com/rfdetr/rf-detr-seg-s-ft.pth" rel="noreferrer" target="_blank">官方预训练参数</a>保存至 <code>weights\rf-detr-seg-small.pt</code>。以下命令重建历史主实验，单次细化器复现无需执行。</p>
+<pre>&amp; $py -B .\citycars_refine\run_course.py all --archives "D:\datasets\Cityscapes"</pre>
+<p class="fine">局部训练按开发集裁块平均 IoU 选轮，整图 AP 仅归属实际参加评分的权重。其他机器上完整重建尚未验证，补充分析见 03 的 supplement/README.md。</p>
 </article><div class="foot"><span>RF-DETR　/　街景汽车实例分割与边界细化</span><strong>08　/　09</strong></div></section><section class="page"><div class="head"><span>中国科学技术大学　·　计算机视觉课程设计</span><span>08　归属与来源</span></div><article><h2>工作归属与成员贡献</h2>
 <h3>开源部分与项目实现</h3>
 <table class="text tight"><thead><tr><th>位置</th><th>内容与归属</th></tr></thead><tbody><tr><td><code>src/rfdetr/</code></td><td>沿用开源网络、训练器和基础损失，保留上游许可及引用文件 [1, 2]。</td></tr><tr><td><code>prepare_citycars.py</code><br><code>citycars_lab/</code></td><td>本地第一阶段实现。转换实例标注、映射车类参数、建立基线并计算边界与两车局部指标。</td></tr><tr><td><code>citycars_refine/</code></td><td>本轮实现。补点短训、生成区域、学习轮廓修正、配对消融、冻结选择、主复核和原始演示。</td></tr><tr><td><code>citycars_tools/ 等</code></td><td>加速、复核与演示。supplement/ 收录分辨率与事后核查源码。</td></tr></tbody></table>
