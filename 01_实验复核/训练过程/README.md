@@ -12,14 +12,14 @@
 
 ## 检查训练环境
 
-在原实验机上打开 PowerShell。下面的命令只检查环境和缓存，不会启动训练。原工程需要保留 `.venv`、`data/citycars_main` 的清单和标注，以及 `runs/citycars_1218` 下的两个裁块缓存。
+在原实验机上打开 PowerShell。下面的命令只检查环境和缓存，不会启动训练。原工程需要保留 `.venv`、`data/citycars_main` 的清单和标注，以及 `runs/citycars_1218` 下的两个裁块缓存。训练后对照还要用到该目录内的 `RGB42` 原记录和 `lock.json`。
 
 ~~~powershell
 Set-Location -LiteralPath 'D:\develop\repos\rf-detr'
 $py = '.\.venv\Scripts\python.exe'
 $run = '.\runs\citycars_1218\RGB42_Ding_repro'
 Test-Path -LiteralPath $run
-& $py -B -c "import torch; print(torch.cuda.is_available(), torch.cuda.is_bf16_supported())"
+& $py -B -c "import torch; print(torch.cuda.is_available(), torch.cuda.is_bf16_supported(including_emulation=False))"
 & $py -B -c "from citycars_refine.patches import load; from citycars_refine.plans import RUN; print(load(RUN/'train_rois','train')[0].shape, load(RUN/'dev_rois','valid')[0].shape)"
 ~~~
 
@@ -33,31 +33,51 @@ Test-Path -LiteralPath $run
 & $py -B -u -m citycars_refine.train_head rgb RGB42_Ding_repro --seed 42 --epochs 24 --batch 32
 ~~~
 
-## 训练结束后怎么用结果
+## 训练后怎么判断结果是否一致
 
-1. **确认训练完整。** 打开 `runs/citycars_1218/RGB42_Ding_repro/head.json`，确认 `completed` 为 `true`，`history.jsonl` 记录了第 1 至 24 轮。保留日志、配置和这次得到的 `head.pt`。
-2. **画一张对比图。** 横轴用训练轮次，纵轴用 636 个开发裁块的平均 IoU（%）。将[原始逐轮表](细化网络逐轮成绩.csv)中 `RGB42.pt` 的“开发集局部IoU（%）”和本次的 `dev_iou × 100` 按轮次对齐。两条线重合时可用实线和空心点区分。
-3. **写一段复现结果给韩家树。** 原训练在第 22 轮达到最高值 81.09%。列出这次的最佳轮次和最高值，计算两次最高 IoU 的差值（本次减原始，单位为百分点）。若差异明显，先核对[原配置](../records/main300/heads.json)中 `RGB42` 的数据、种子和软件版本，再比较逐轮样本顺序与翻转记录 `order_aug_sha256`。如实说明差异，和图一起放进报告“训练复现”小节。
+把新目录中的 `history.jsonl`、`head.json` 和 `head.pt` 保存在原机。用同一批 636 个开发裁块，比较两次训练的逐轮平均 IoU、最佳轮次和实际选中的网络参数。原来第 22 轮最高，为 **81.09%**。同分时选最早一轮。
 
-<details>
-<summary>用 Excel 画图时，可先把本次日志导出为 CSV</summary>
-
-在上面的 PowerShell 窗口中运行以下命令，只读取训练记录。
+在原工程根目录的同一 PowerShell 窗口运行下面的核对命令。它只读两份训练记录和权重，在 CPU 上比较参数，不训练也不跑模型。
 
 ~~~powershell
-Get-Content -LiteralPath (Join-Path $run 'history.jsonl') -Encoding UTF8 |
-    ForEach-Object { ConvertFrom-Json -InputObject $_ } |
-    Select-Object epoch, @{Name='dev_iou_percent';Expression={100 * $_.dev_iou}} |
-    Export-Csv -LiteralPath (Join-Path $run 'curve.csv') -NoTypeInformation -Encoding UTF8 -NoClobber
+@'
+import json
+from citycars_refine.plans import RUN, read
+from citycars_refine.sweep import audit_fit
+from citycars_refine.train_head import load_head, state_hash
+
+original, repeat = RUN / "RGB42", RUN / "RGB42_Ding_repro"
+if original.samefile(repeat):
+    raise ValueError("Two distinct runs are required")
+def inspect(path):
+    recipe = audit_fit(path, 42, "rgb")
+    net, meta = load_head(path, "cpu")
+    scores = [json.loads(line)["dev_iou"] for line in
+              (path / "history.jsonl").read_text(encoding="utf8").splitlines()]
+    if max(scores) != meta["best_dev_iou"]:
+        raise ValueError("Best IoU differs from the log")
+    print(path.name, "best_epoch", meta["best_epoch"], "best_percent", 100 * max(scores))
+    return recipe, scores, state_hash(net)
+if read(original / "head.json")["best_sha256"] != read(RUN / "lock.json")["weights"]["RGB42"]:
+    raise ValueError("Original checkpoint changed")
+a, x, u = inspect(original)
+b, y, v = inspect(repeat)
+print("different_settings", [k for k in a if a[k] != b[k]])
+print("peak_delta_pp", 100 * (max(y) - max(x)))
+print("largest_epoch_gap_pp", 100 * max(abs(i-j) for i, j in zip(x, y, strict=True)))
+print("same_parameters", u == v)
+'@ | & $py -B -
 ~~~
 
-导出的 `curve.csv` 已将 IoU 换算为百分数。最佳轮次取平均 IoU 最高的一轮，并列时取最早一轮。
+- `different_settings` 为空列表时，已核对的配置、数据、初始参数和样本顺序等一致。有差异时，先看两份 `head.json` 和日志，说明哪些条件变了。
+- `peak_delta_pp` 是本次最高 IoU 减去原最高 IoU。`largest_epoch_gap_pp` 是逐轮比较中最大的绝对差，单位都是百分点。`same_parameters` 比较最佳模型各参数的内容。两次成绩四舍五入后相同，参数仍可能不同。
+- 丁浩杰保留对照记录，向韩家树说明实测差异。逐轮结果一致时，一句话写明即可。有差异时可用 `epoch` 和 `100 × dev_iou` 画对比曲线。不要为了让结果相同而反复重训或改选轮次。
 
-</details>
+## 这次结果用在哪里
 
-## 300 张整图另行复核
+在[报告底稿](../../02_报告与答辩/报告底稿.html)第 3 页图 2 下补充同机复现结果。原三种子均值和原整图成绩保持不变。重复训练使用同一个种子，未评测的新权重没有整图 Mask AP 成绩。
 
-[整图评分](../../04_模型实验)用已发布的 `B42.pt` 和 `RGB42.pt`。将实测 `scores.csv` 与原记录的 Mask AP 34.00 和 41.33 逐项对照，写明用的是原权重。本次训练的 `head.pt` 单独保存，未做整图评测就没有对应的 Mask AP。种子 42 的重复训练也不计入原有三种子均值。
+只有需要检查已发布权重或推理环境时，才按[整图说明](../../04_模型实验)复跑。该流程核对的是原 B42 和 RGB42 的 Mask AP 34.00 和 41.33，不能代替对本次训练的核查。保留原文件，勿把新 `head.pt` 覆盖到发布目录。
 
 ## 历史训练记录
 
