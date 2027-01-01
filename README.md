@@ -65,7 +65,7 @@
     </tr>
     <tr>
       <td>韩家树</td>
-      <td>分析消融和分辨率实验，绘制精度与耗时对比图，参考模板，汇总课程设计报告并导出 PDF。<br><strong><a href="02_报告与答辩/课程设计word版.docx?raw=true">02_报告与答辩/课程设计word版.docx</a></strong></td>
+      <td>分析消融和分辨率实验，绘制精度与耗时对比图，汇总课程设计报告导出 PDF。<br>参考已完成的内容：<br><strong><a href="https://github.com/saul-goodman-12/RF-CityCars/blob/main/02_%E6%8A%A5%E5%91%8A%E4%B8%8E%E7%AD%94%E8%BE%A9/%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1word%E7%89%88.docx?raw=true">02_报告与答辩/课程设计word版.docx</a></strong></td>
       <td>第 4 页写消融实验，第 7 页比较不同分辨率下的精度和耗时，第 9 页写资料来源和实际分工。</td>
     </tr>
     <tr>
