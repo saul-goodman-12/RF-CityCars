@@ -65,7 +65,7 @@
     </tr>
     <tr>
       <td>韩家树</td>
-      <td>参考模板，完成课程设计报告并导出 PDF。<br><strong><a href="02_报告与答辩/课程设计word版.docx?raw=true">02_报告与答辩/课程设计word版.docx</a></strong></td>
+      <td>分析消融和分辨率实验，绘制精度与耗时对比图，汇总大家写的报告内容。<br>参考模板，完成课程设计报告并导出 PDF。<br><strong><a href="02_报告与答辩/课程设计word版.docx?raw=true">02_报告与答辩/课程设计word版.docx</a></strong></td>
       <td>第 4 页写消融实验，第 7 页比较不同分辨率下的精度和耗时，第 9 页写资料来源和实际分工。</td>
     </tr>
     <tr>
